@@ -4,6 +4,8 @@ RecomendAI é uma aplicação que recomenda filmes a partir do seu gosto. Você 
 
 O projeto combina uma interface Angular, uma API FastAPI e um modelo de filtragem colaborativa treinado com avaliações da comunidade. O TMDB complementa as recomendações com pôsteres, sinopses e informações dos filmes.
 
+![Página inicial do RecomendAI, com importação do histórico Letterboxd e filtros de descoberta](docs/images/pagina-inicial.png)
+
 ## Funcionalidades
 
 - Importação do ZIP completo do Letterboxd ou de `ratings.csv` e `watched.csv`.
@@ -16,6 +18,8 @@ O projeto combina uma interface Angular, uma API FastAPI e um modelo de filtrage
 - Interface responsiva com tema escuro e links para Letterboxd e TMDB.
 
 O histórico enviado não é armazenado permanentemente pela aplicação. A integração atual usa arquivos exportados; importação por perfil e outras plataformas ficam para etapas futuras.
+
+![Detalhes de um filme recomendado, com pôster, sinopse, elenco e avaliações](docs/images/detalhes-filme.png)
 
 ## Como utilizar
 
