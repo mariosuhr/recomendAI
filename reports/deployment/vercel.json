@@ -1,0 +1,21 @@
+{
+  "production_url": "https://recomendai-ashen.vercel.app",
+  "deployment_id": "dpl_2T4NYYFfUJeGoiPscFLpLVCfdmC5",
+  "public_home_http": 200,
+  "angular_asset_http": 200,
+  "health_http": 200,
+  "genres_http": 200,
+  "csv_http": 200,
+  "zip_http": 200,
+  "csv_zip_equivalent": true,
+  "recommendations": 50,
+  "pages": 5,
+  "ratings_used": 123,
+  "model_version": "letterboxd-2026-mf64-64089fce-v1-mainstream-r1-v3",
+  "movie_details_http": 200,
+  "poster_http": 200,
+  "model_file_public_http": 404,
+  "hosted_upload_limit_bytes": 4000000,
+  "tmdb_secret_configured": true,
+  "browser_visual_qa": "not_available"
+}

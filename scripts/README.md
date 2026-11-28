@@ -4,6 +4,7 @@ Execute os scripts a partir da raiz do projeto. Eles não participam do atendime
 
 | Script | Finalidade |
 | --- | --- |
+| `prepare_vercel.py` | Gerar o pacote de produção com frontend, inferência e modelo comprimido; saída local em `.deploy/vercel/`. |
 | `build_movie_index.py` | Gerar o índice de metadados usado na interface a partir do Parquet local. |
 | `fetch_letterboxd.py` | Baixar a revisão fixada do dataset no Hugging Face e conferir hashes; não faz scraping de perfis. |
 | `audit_letterboxd.py` | Auditar os arquivos do dataset Letterboxd. |

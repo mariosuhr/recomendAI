@@ -57,7 +57,7 @@
           ><span class="upload-icon" aria-hidden="true">＋</span
           ><strong>{{ files()['letterboxd_zip']?.name || 'Arraste seu ZIP até aqui' }}</strong
           ><span>ou clique para selecionar</span
-          ><small>Exportação completa do Letterboxd · até 50 MiB</small
+          ><small>Exportação completa do Letterboxd · até {{ zipLimitLabel }}</small
           ><input
             type="file"
             accept=".zip"
@@ -70,7 +70,7 @@
           (dragover)="$event.preventDefault()"
           (drop)="drop($event, 'ratings_file')"
           ><strong>{{ files()['ratings_file']?.name || 'Selecionar ratings.csv' }}</strong
-          ><span>Avaliações · obrigatório · até 10 MiB</span
+          ><span>Avaliações · obrigatório · até {{ csvLimitLabel }}</span
           ><input
             type="file"
             accept=".csv"
@@ -82,7 +82,7 @@
           (dragover)="$event.preventDefault()"
           (drop)="drop($event, 'watched_file')"
           ><strong>{{ files()['watched_file']?.name || 'Selecionar watched.csv' }}</strong
-          ><span>Assistidos · opcional · até 10 MiB</span
+          ><span>Assistidos · opcional · até {{ csvLimitLabel }}</span
           ><input
             type="file"
             accept=".csv"

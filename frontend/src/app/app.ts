@@ -7,6 +7,7 @@ import {
   computed,
   OnDestroy,
 } from '@angular/core';
+import { environment } from '../environments/environment';
 import { DecimalPipe } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -37,6 +38,8 @@ export class App implements OnDestroy {
   private formChanges?: Subscription;
   @ViewChild('dialog') dialog!: ElementRef<HTMLDialogElement>;
   readonly source = LETTERBOXD;
+  readonly zipLimitLabel = environment.maxUploadBytes ? '4 MB' : '50 MiB';
+  readonly csvLimitLabel = environment.maxUploadBytes ? '4 MB' : '10 MiB';
   mode = signal<'zip' | 'csv'>('zip');
   files = signal<Partial<Record<UploadField, File>>>({});
   busy = signal(false);
@@ -234,9 +237,11 @@ export class App implements OnDestroy {
     const zip = key === 'letterboxd_zip';
     if (
       !file.name.toLowerCase().endsWith(zip ? '.zip' : '.csv') ||
-      file.size > (zip ? 50 : 10) * 1024 * 1024
+      file.size > Math.min((zip ? 50 : 10) * 1024 * 1024, environment.maxUploadBytes ?? Infinity)
     ) {
-      this.error.set(zip ? 'Selecione um ZIP de até 50 MiB.' : 'Selecione um CSV de até 10 MiB.');
+      this.error.set(
+        `Selecione um ${zip ? 'ZIP' : 'CSV'} de até ${zip ? this.zipLimitLabel : this.csvLimitLabel}.`,
+      );
       return;
     }
     this.files.update((files) => ({ ...files, [key]: file }));
@@ -257,6 +262,16 @@ export class App implements OnDestroy {
       return;
     }
     if (!this.validFilters()) return;
+    const uploadBytes = Object.values(this.files()).reduce(
+      (total, file) => total + (file?.size || 0),
+      0,
+    );
+    if (environment.maxUploadBytes && uploadBytes > environment.maxUploadBytes) {
+      this.error.set(
+        'Nesta versão online, os arquivos juntos podem ter até 4 MB. Envie apenas os CSVs necessários ou use a versão local para arquivos maiores.',
+      );
+      return;
+    }
     this.requests.unsubscribe();
     this.requests = new Subscription();
     this.busy.set(true);
@@ -291,9 +306,11 @@ export class App implements OnDestroy {
             this.error.set('Confira os arquivos e os valores dos filtros.');
           } else {
             this.error.set(
-              error.status === 0
-                ? 'Não foi possível conectar ao backend. Verifique se ele está em execução.'
-                : 'Não foi possível gerar as recomendações. Tente novamente.',
+              error.status === 413
+                ? 'O upload excede o limite desta hospedagem. Tente enviar apenas ratings.csv e watched.csv.'
+                : error.status === 0
+                  ? 'Não foi possível conectar ao backend. Verifique se ele está em execução.'
+                  : 'Não foi possível gerar as recomendações. Tente novamente.',
             );
           }
         },

@@ -6,6 +6,8 @@ O projeto combina uma interface Angular, uma API FastAPI e um modelo de filtrage
 
 ![Página inicial do RecomendAI, com importação do histórico Letterboxd e filtros de descoberta](docs/images/pagina-inicial.png)
 
+Demonstração online: **[recomendai-ashen.vercel.app](https://recomendai-ashen.vercel.app)**.
+
 ## Funcionalidades
 
 - Importação do ZIP completo do Letterboxd ou de `ratings.csv` e `watched.csv`.
@@ -28,7 +30,7 @@ O histórico enviado não é armazenado permanentemente pela aplicação. A inte
 Com a aplicação em execução:
 
 1. Exporte seus dados no Letterboxd, em **Settings → Import \& Export → Export your data**.
-2. Abra **http://127.0.0.1:4200** e envie o ZIP recebido. Se preferir, selecione os CSVs separadamente: `ratings.csv` é obrigatório; `watched.csv` é opcional e permite excluir também assistidos sem nota.
+2. Abra a [demonstração online](https://recomendai-ashen.vercel.app) ou **http://127.0.0.1:4200** na execução local e envie o ZIP recebido. Se preferir, selecione os CSVs separadamente: `ratings.csv` é obrigatório; `watched.csv` é opcional e permite excluir também assistidos sem nota.
 3. Escolha a quantidade de filmes por página e o perfil de descoberta. Use as opções avançadas para personalizar os filtros.
 4. Clique em **Descobrir meus próximos filmes** e abra os cards para consultar os detalhes.
 
@@ -38,7 +40,7 @@ Para reutilizar uma configuração, ajuste os filtros e clique em **Criar perfil
 
 Nas opções avançadas, o máximo de avaliações usa a **quantidade de notas globais do snapshot do Letterboxd**, não a nota média. Deixe-o vazio para não limitar; quando preenchido, ele deve ser maior ou igual ao mínimo. Gêneros selecionados aceitam filmes de **qualquer um** deles; sem seleção, todos são aceitos. Esses filtros atuam antes da escolha do top-k, sem reduzir o histórico utilizado para personalização.
 
-São aceitos ZIPs de até 50 MiB e CSVs de até 10 MiB cada. A exclusão de assistidos depende da identificação dos filmes; consulte os avisos de importação.
+Na demonstração online, os arquivos juntos podem ter até **4 MB** por envio. Para históricos maiores, use a execução local, que aceita ZIPs de até 50 MiB e CSVs de até 10 MiB cada. A exclusão de assistidos depende da identificação dos filmes; consulte os avisos de importação.
 
 ### Executar localmente
 
@@ -166,8 +168,11 @@ Para a suíte Python completa, use um ambiente com as dependências opcionais de
 | [scripts/](scripts/README.md) | Comandos auxiliares de dados e avaliação. |
 | [reports/](reports/README.md) | Resultados e evidências das execuções. |
 | `docs/` | Documentação técnica e histórico de decisões. |
+| `deployment/` | Entrada específica da hospedagem Vercel. |
 
 Datasets (`.data/`), modelos (`artifacts/`), execuções (`experiments/`), ambientes e caches são locais e ficam fora do versionamento. Configurações específicas do Angular ficam em `frontend/`. O [mapa do backend](docs/estrutura.md) detalha as responsabilidades e os comandos de ML atuais.
+
+O [guia de deploy na Vercel](docs/vercel.md) explica a geração do pacote de produção e as diferenças da versão hospedada.
 
 ## Créditos
 

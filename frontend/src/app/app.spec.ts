@@ -1,3 +1,4 @@
+import { environment } from '../environments/environment';
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
@@ -234,5 +235,23 @@ describe('Importação e recomendações', () => {
     expect(app.pageNumbers()).toEqual([]);
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('.pagination')).toBeNull();
+  });
+
+  it('limita o total enviado na versão hospedada sem alterar o limite local', () => {
+    const original = environment.maxUploadBytes;
+    environment.maxUploadBytes = 4_000_000;
+    try {
+      const app = TestBed.createComponent(App).componentInstance;
+      app.switchMode('csv');
+      app.accept(new File([new Uint8Array(2_100_000)], 'ratings.csv'), 'ratings_file');
+      app.accept(new File([new Uint8Array(2_100_000)], 'watched.csv'), 'watched_file');
+      app.submit();
+      expect(app.error()).toContain('juntos podem ter até 4 MB');
+      expect(app.busy()).toBe(false);
+      http.expectNone('/api/v1/recommendations');
+      expect(app.zipLimitLabel).toBe('4 MB');
+    } finally {
+      environment.maxUploadBytes = original;
+    }
   });
 });
