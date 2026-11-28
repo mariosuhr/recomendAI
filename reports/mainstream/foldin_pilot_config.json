@@ -1,0 +1,30 @@
+{
+  "split": 1,
+  "test_split_accessed": false,
+  "seed": 42,
+  "episode_order_seed": 43,
+  "protocol": "Data.episodes(split=1); 80% context, 20% hidden; relevant >=4; primary eligible-domain denominators plus all-hidden denominators; all supported context retained",
+  "requested_episodes": 2000,
+  "lambdas": [
+    0.0001,
+    0.01,
+    0.1,
+    1.0,
+    10.0
+  ],
+  "selection_rule": {
+    "primary": "maximize eligible-domain validation NDCG@10 with eligible-domain Recall@10 guardrail",
+    "recall_absolute_tolerance": 0.002,
+    "ndcg_absolute_tolerance": 0.001,
+    "tie_break": "minimum raw hidden RMSE among candidates within NDCG tolerance of best",
+    "fallback": "original training lambda if no guarded candidate remains",
+    "diagnostics_only": "out-of-range rate, top10 saturation and latent signal never select lambda"
+  },
+  "candidate_policy": "runtime>=60min; global Letterboxd ratings>=10000; concert exclusion; missing runtime/count excluded",
+  "candidate_count": 13535,
+  "candidate_mask_sha256": "ba5a5e11cf506d360f8069895ac658be748fffd23e19b9b6e1fc277786b28e68",
+  "artifact_weights_sha256": "1ec7360a5473a7339e9c053b599b6cad36d54b5ba0faa0bbc9c11da9c8435b37",
+  "training_lambda": 0.0001,
+  "score_clipping_for_ranking": false,
+  "threads": 1
+}

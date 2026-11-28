@@ -1,0 +1,62 @@
+{
+  "split": 1,
+  "test_split_evaluated": false,
+  "seed": 42,
+  "episode_order_seed": 43,
+  "protocol": "Data.episodes(split=1); 80% context, 20% hidden; relevant >=4; primary eligible-domain denominators plus all-hidden denominators; all supported context retained",
+  "requested_episodes": 2000,
+  "skipped_selection_episodes": 0,
+  "lambdas": [
+    0.0001,
+    0.01,
+    0.1,
+    1.0,
+    10.0
+  ],
+  "selection_rule": {
+    "primary": "maximize eligible-domain validation NDCG@10 with eligible-domain Recall@10 guardrail",
+    "recall_absolute_tolerance": 0.002,
+    "ndcg_absolute_tolerance": 0.001,
+    "tie_break": "minimum raw hidden RMSE among candidates within NDCG tolerance of best",
+    "fallback": "original training lambda if no guarded candidate remains",
+    "diagnostics_only": "out-of-range rate, top10 saturation and latent signal never select lambda"
+  },
+  "candidate_policy": "runtime>=60min; global Letterboxd ratings>=10000; conservative-concert-v2 sourced/title-only exclusion; unknown type retained; missing runtime/count excluded",
+  "candidate_count": 13546,
+  "candidate_mask_sha256": "9f72be02e9eb59b6a2e215f568c74ee89ae15db64bcb39ab3d451bc73485e5a4",
+  "artifact_weights_sha256": "1ec7360a5473a7339e9c053b599b6cad36d54b5ba0faa0bbc9c11da9c8435b37",
+  "training_lambda": 0.0001,
+  "score_clipping_for_ranking": false,
+  "threads": 1,
+  "phase": "selection",
+  "fixed_confirmation_lambda": null,
+  "candidate_provenance": {
+    "catalog_parquet_sha256": "dfe6723441b8295c21c91574f5962d1ad5362123d50654844656faf65f0f5976",
+    "input_artifact_catalog_sha256": "d19aa9a48bf26106625bb9757ffaae7d2d2f4a70038ca9bf81cf900d67da4e34",
+    "enriched_catalog_sha256": "50fc9bdcb5fedae2c551370625431970c56a7e56eeeced285764bdb0b37ae3af",
+    "classifier_version": "conservative-concert-v2",
+    "enrichment_code_sha256": "e7bd55633a87dc30c604a5b0af54b01a44ab1d8b1de580264e1dc49ff1f5894d",
+    "candidate_policy_code_sha256": "ae849a55bce189e5c9df115eaff657784fdfd757753357ba9090f9c93777a32f",
+    "overrides": null,
+    "mask_recomputed_equal": true,
+    "policy": {
+      "profile": "mainstream",
+      "min_runtime_minutes": 60,
+      "min_letterboxd_ratings": 10000,
+      "exclude_concerts": true,
+      "candidate_total": 133231,
+      "candidate_eligible": 13546,
+      "candidate_excluded": 119685,
+      "excluded_by_reason": {
+        "runtime_below_minimum": 28057,
+        "runtime_missing": 5091,
+        "ratings_below_minimum": 85504,
+        "ratings_missing": 33504,
+        "concert": 271
+      },
+      "concert_status_unknown": 132960,
+      "reason_counts_overlap": true
+    }
+  },
+  "evaluator_code_sha256": "42a2122ffb88f10e964644b32d2e217cb37e868907d362a1089d797d0ef65d20"
+}

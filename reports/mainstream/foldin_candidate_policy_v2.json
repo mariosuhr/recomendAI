@@ -1,0 +1,21 @@
+{
+  "classifier_version": "conservative-concert-v2",
+  "policy": {
+    "profile": "mainstream",
+    "min_runtime_minutes": 60,
+    "min_letterboxd_ratings": 10000,
+    "exclude_concerts": true,
+    "candidate_total": 133231,
+    "candidate_eligible": 13546,
+    "candidate_excluded": 119685,
+    "excluded_by_reason": {
+      "runtime_below_minimum": 28057,
+      "runtime_missing": 5091,
+      "ratings_below_minimum": 85504,
+      "ratings_missing": 33504,
+      "concert": 271
+    },
+    "concert_status_unknown": 132960,
+    "reason_counts_overlap": true
+  }
+}

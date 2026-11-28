@@ -1,0 +1,336 @@
+{
+  "source": "https://files.grouplens.org/datasets/movielens/ml-32m.zip",
+  "archive_md5": "d472be332d4daa821edc399621853b57",
+  "dataset": {
+    "movies": 87585,
+    "rated_movies": 84432,
+    "users": 200948,
+    "ratings": 32000204,
+    "first_rating_utc": "1995-01-09T11:46:44+00:00",
+    "last_rating_utc": "2023-10-13T02:29:07+00:00",
+    "missing_release_years": 617,
+    "missing_tmdb_ids": 124
+  },
+  "ratings_per_movie_quantiles": {
+    "0": 0.0,
+    "0.1": 1.0,
+    "0.25": 2.0,
+    "0.5": 5.0,
+    "0.75": 23.0,
+    "0.9": 230.0,
+    "0.95": 1006.6000000000058,
+    "0.99": 8877.800000000017,
+    "1": 102929.0
+  },
+  "ratings_per_user_quantiles": {
+    "0": 20.0,
+    "0.1": 25.0,
+    "0.25": 36.0,
+    "0.5": 73.0,
+    "0.75": 167.0,
+    "0.9": 364.0,
+    "0.95": 571.0,
+    "0.99": 1290.0,
+    "1": 33332.0
+  },
+  "movie_support_buckets": [
+    {
+      "min": 0,
+      "max_exclusive": 1,
+      "movies": 3153,
+      "ratings": 0
+    },
+    {
+      "min": 1,
+      "max_exclusive": 5,
+      "movies": 40548,
+      "ratings": 78737
+    },
+    {
+      "min": 5,
+      "max_exclusive": 10,
+      "movies": 11923,
+      "ratings": 78762
+    },
+    {
+      "min": 10,
+      "max_exclusive": 20,
+      "movies": 8611,
+      "ratings": 116785
+    },
+    {
+      "min": 20,
+      "max_exclusive": 50,
+      "movies": 7316,
+      "ratings": 227231
+    },
+    {
+      "min": 50,
+      "max_exclusive": 100,
+      "movies": 3843,
+      "ratings": 269766
+    },
+    {
+      "min": 100,
+      "max_exclusive": 500,
+      "movies": 5965,
+      "ratings": 1394553
+    },
+    {
+      "min": 500,
+      "max_exclusive": 1000,
+      "movies": 1829,
+      "ratings": 1306112
+    },
+    {
+      "min": 1000,
+      "max_exclusive": 9223372036854775807,
+      "movies": 4397,
+      "ratings": 28528258
+    }
+  ],
+  "minimum_movie_support": [
+    {
+      "filter": "min_1_ratings",
+      "movies": 84432,
+      "ratings": 32000204,
+      "ratings_retained_pct": 100.0,
+      "movies_retained_pct": 96.40007,
+      "dense_similarity_float32_GiB": 26.557
+    },
+    {
+      "filter": "min_5_ratings",
+      "movies": 43884,
+      "ratings": 31921467,
+      "ratings_retained_pct": 99.75395,
+      "movies_retained_pct": 50.10447,
+      "dense_similarity_float32_GiB": 7.174
+    },
+    {
+      "filter": "min_10_ratings",
+      "movies": 31961,
+      "ratings": 31842705,
+      "ratings_retained_pct": 99.50782,
+      "movies_retained_pct": 36.49141,
+      "dense_similarity_float32_GiB": 3.805
+    },
+    {
+      "filter": "min_20_ratings",
+      "movies": 23350,
+      "ratings": 31725920,
+      "ratings_retained_pct": 99.14287,
+      "movies_retained_pct": 26.65982,
+      "dense_similarity_float32_GiB": 2.031
+    },
+    {
+      "filter": "min_50_ratings",
+      "movies": 16034,
+      "ratings": 31498689,
+      "ratings_retained_pct": 98.43278,
+      "movies_retained_pct": 18.30679,
+      "dense_similarity_float32_GiB": 0.958
+    },
+    {
+      "filter": "min_100_ratings",
+      "movies": 12191,
+      "ratings": 31228923,
+      "ratings_retained_pct": 97.58976,
+      "movies_retained_pct": 13.91905,
+      "dense_similarity_float32_GiB": 0.554
+    },
+    {
+      "filter": "min_200_ratings",
+      "movies": 9322,
+      "ratings": 30821662,
+      "ratings_retained_pct": 96.31708,
+      "movies_retained_pct": 10.64338,
+      "dense_similarity_float32_GiB": 0.324
+    }
+  ],
+  "release_year_filters": [
+    {
+      "filter": "release_since_1950",
+      "movies": 79982,
+      "ratings": 31311712,
+      "ratings_retained_pct": 97.84848,
+      "movies_retained_pct": 91.31929,
+      "dense_similarity_float32_GiB": 23.831
+    },
+    {
+      "filter": "release_since_1970",
+      "movies": 72014,
+      "ratings": 29828532,
+      "ratings_retained_pct": 93.21357,
+      "movies_retained_pct": 82.22184,
+      "dense_similarity_float32_GiB": 19.319
+    },
+    {
+      "filter": "release_since_1980",
+      "movies": 66024,
+      "ratings": 28288125,
+      "ratings_retained_pct": 88.39983,
+      "movies_retained_pct": 75.38277,
+      "dense_similarity_float32_GiB": 16.239
+    },
+    {
+      "filter": "release_since_1990",
+      "movies": 59662,
+      "ratings": 24492619,
+      "ratings_retained_pct": 76.53895,
+      "movies_retained_pct": 68.11897,
+      "dense_similarity_float32_GiB": 13.26
+    },
+    {
+      "filter": "release_since_2000",
+      "movies": 51447,
+      "ratings": 13772814,
+      "ratings_retained_pct": 43.03977,
+      "movies_retained_pct": 58.73951,
+      "dense_similarity_float32_GiB": 9.86
+    },
+    {
+      "filter": "release_since_2010",
+      "movies": 35958,
+      "ratings": 4821916,
+      "ratings_retained_pct": 15.06839,
+      "movies_retained_pct": 41.05498,
+      "dense_similarity_float32_GiB": 4.817
+    }
+  ],
+  "rating_year_filters": [
+    {
+      "rating_year_since": 2000,
+      "ratings": 28267124,
+      "retained_pct": 88.3342
+    },
+    {
+      "rating_year_since": 2010,
+      "ratings": 16269017,
+      "retained_pct": 50.84035
+    },
+    {
+      "rating_year_since": 2015,
+      "ratings": 12902312,
+      "retained_pct": 40.31947
+    },
+    {
+      "rating_year_since": 2020,
+      "ratings": 4635230,
+      "retained_pct": 14.485
+    }
+  ],
+  "ratings_by_calendar_year": {
+    "2016": 1918739,
+    "2017": 1827953,
+    "2000": 1912322,
+    "2005": 1752573,
+    "2015": 1743866,
+    "2020": 1688159,
+    "1996": 1571368,
+    "2019": 1385467,
+    "2018": 1391057,
+    "2021": 1239912,
+    "1999": 1174629,
+    "2006": 1141704,
+    "2004": 1139068,
+    "2001": 1160098,
+    "2008": 1117071,
+    "2003": 1011000,
+    "2022": 913105,
+    "2007": 1023813,
+    "2009": 890696,
+    "2010": 860073,
+    "2002": 849762,
+    "2023": 794054,
+    "2011": 729301,
+    "1997": 685388,
+    "2012": 695493,
+    "2014": 518537,
+    "2013": 563301,
+    "1998": 301691,
+    "1995": 4
+  },
+  "temporal_audit": {
+    "train_before": "2023-01-01T00:00:00+00:00",
+    "holdout_users": 8847,
+    "scenarios": [
+      {
+        "minimum_train_ratings_per_movie": 1,
+        "movies_in_train": 79684,
+        "train_ratings": 31206150,
+        "holdout_ratings": 794054,
+        "holdout_ratings_on_retained_movies_pct": 96.64733,
+        "holdout_relevant_on_retained_movies_pct": 97.52572,
+        "holdout_users_with_at_least_5_train_ratings": 5405,
+        "holdout_users_with_at_least_20_train_ratings": 5314
+      },
+      {
+        "minimum_train_ratings_per_movie": 5,
+        "movies_in_train": 41998,
+        "train_ratings": 31132199,
+        "holdout_ratings": 794054,
+        "holdout_ratings_on_retained_movies_pct": 95.5464,
+        "holdout_relevant_on_retained_movies_pct": 96.88778,
+        "holdout_users_with_at_least_5_train_ratings": 5404,
+        "holdout_users_with_at_least_20_train_ratings": 5313
+      },
+      {
+        "minimum_train_ratings_per_movie": 10,
+        "movies_in_train": 30672,
+        "train_ratings": 31057383,
+        "holdout_ratings": 794054,
+        "holdout_ratings_on_retained_movies_pct": 94.77366,
+        "holdout_relevant_on_retained_movies_pct": 96.46086,
+        "holdout_users_with_at_least_5_train_ratings": 5404,
+        "holdout_users_with_at_least_20_train_ratings": 5313
+      },
+      {
+        "minimum_train_ratings_per_movie": 20,
+        "movies_in_train": 22542,
+        "train_ratings": 30946906,
+        "holdout_ratings": 794054,
+        "holdout_ratings_on_retained_movies_pct": 93.45573,
+        "holdout_relevant_on_retained_movies_pct": 95.47244,
+        "holdout_users_with_at_least_5_train_ratings": 5404,
+        "holdout_users_with_at_least_20_train_ratings": 5312
+      },
+      {
+        "minimum_train_ratings_per_movie": 50,
+        "movies_in_train": 15569,
+        "train_ratings": 30729907,
+        "holdout_ratings": 794054,
+        "holdout_ratings_on_retained_movies_pct": 91.60725,
+        "holdout_relevant_on_retained_movies_pct": 94.23891,
+        "holdout_users_with_at_least_5_train_ratings": 5404,
+        "holdout_users_with_at_least_20_train_ratings": 5306
+      },
+      {
+        "minimum_train_ratings_per_movie": 100,
+        "movies_in_train": 11898,
+        "train_ratings": 30472078,
+        "holdout_ratings": 794054,
+        "holdout_ratings_on_retained_movies_pct": 89.41294,
+        "holdout_relevant_on_retained_movies_pct": 92.59293,
+        "holdout_users_with_at_least_5_train_ratings": 5404,
+        "holdout_users_with_at_least_20_train_ratings": 5304
+      },
+      {
+        "minimum_train_ratings_per_movie": 200,
+        "movies_in_train": 9115,
+        "train_ratings": 30076616,
+        "holdout_ratings": 794054,
+        "holdout_ratings_on_retained_movies_pct": 86.21605,
+        "holdout_relevant_on_retained_movies_pct": 90.03833,
+        "holdout_users_with_at_least_5_train_ratings": 5404,
+        "holdout_users_with_at_least_20_train_ratings": 5298
+      }
+    ]
+  },
+  "notes": [
+    "Descriptive audit only: no model was fitted, no accuracy was measured.",
+    "Global support filters are descriptive; temporal filters use training counts only.",
+    "Holdout availability is not Recall/NDCG and does not prove quality retention.",
+    "Catalog pruning changes coverage and popularity bias; preserve metadata separately."
+  ],
+  "elapsed_seconds": 23.202605
+}

@@ -1,0 +1,23 @@
+{
+  "diagnostics": {
+    "profile": "mainstream",
+    "min_runtime_minutes": 60,
+    "min_letterboxd_ratings": 10000,
+    "exclude_concerts": true,
+    "exclude_extras": true,
+    "candidate_total": 133231,
+    "candidate_eligible": 13539,
+    "candidate_excluded": 119692,
+    "excluded_by_reason": {
+      "runtime_below_minimum": 28057,
+      "runtime_missing": 5091,
+      "ratings_below_minimum": 85504,
+      "ratings_missing": 33504,
+      "concert": 343,
+      "extra": 3
+    },
+    "concert_status_unknown": 132885,
+    "reason_counts_overlap": true
+  },
+  "mask_sha256": "98b699fd421621b1bdcaa32246e33999e3f35f90e9fd2cc4bd4220099daacf59"
+}

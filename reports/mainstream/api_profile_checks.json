@@ -1,0 +1,584 @@
+{
+  "health": {
+    "status": "ok",
+    "model_version": "letterboxd-2026-mf64-64089fce-v1-mainstream-r1-v2",
+    "algorithm": "matrix_factorization",
+    "catalog_movies": 133231,
+    "personalized_movies": 118961
+  },
+  "default_model_dir": "artifacts/letterboxd-factorization-mainstream",
+  "inputs": {
+    "ratings_sha256": "b188d34700695e81bb3456599a4fe080c845bfc64478754abffa640dd5a25044",
+    "watched_sha256": "c724c1f97666e1d5ffbef4825a8c55d51067906e709ffd8d645a0679ee448910"
+  },
+  "checks": {
+    "mainstream": {
+      "model_version": "letterboxd-2026-mf64-64089fce-v1-mainstream-r1-v2",
+      "filters": {
+        "profile": "mainstream",
+        "min_runtime_minutes": 60,
+        "min_letterboxd_ratings": 10000,
+        "exclude_concerts": true,
+        "candidate_total": 133231,
+        "candidate_eligible": 13546,
+        "candidate_excluded": 119685,
+        "candidate_unseen": 13415,
+        "candidate_watched": 131,
+        "excluded_by_reason": {
+          "runtime_below_minimum": 28057,
+          "runtime_missing": 5091,
+          "ratings_below_minimum": 85504,
+          "ratings_missing": 33504,
+          "concert": 271
+        },
+        "reason_counts_overlap": true,
+        "concert_status_unknown": 132960
+      },
+      "recommendations": [
+        {
+          "id": "pirates-of-the-caribbean-the-curse-of-the-black-pearl",
+          "title": "Pirates of the Caribbean: The Curse of the Black Pearl",
+          "year": 2003,
+          "score": 5.317600955121224,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/pirates-of-the-caribbean-the-curse-of-the-black-pearl/"
+        },
+        {
+          "id": "riceboy-sleeps",
+          "title": "Riceboy Sleeps",
+          "year": 2022,
+          "score": 5.18587570673599,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/riceboy-sleeps/"
+        },
+        {
+          "id": "twenty-one-pilots-more-than-we-ever-imagined",
+          "title": "Twenty One Pilots: More Than We Ever Imagined",
+          "year": 2026,
+          "score": 5.156531356037956,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/twenty-one-pilots-more-than-we-ever-imagined/"
+        },
+        {
+          "id": "playing",
+          "title": "Playing",
+          "year": 2007,
+          "score": 5.1057822579658545,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/playing/"
+        },
+        {
+          "id": "knives-out-2019",
+          "title": "Knives Out",
+          "year": 2019,
+          "score": 5.07772309502848,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/knives-out-2019/"
+        },
+        {
+          "id": "attack-on-titan-the-final-chapters-special-2",
+          "title": "Attack on Titan The Final Chapters: Special 2",
+          "year": 2023,
+          "score": 5.074805645117232,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/attack-on-titan-the-final-chapters-special-2/"
+        },
+        {
+          "id": "spider-man-across-the-spider-verse",
+          "title": "Spider-Man: Across the Spider-Verse",
+          "year": 2023,
+          "score": 5.030450601055196,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/spider-man-across-the-spider-verse/"
+        },
+        {
+          "id": "my-chemical-romance-life-on-the-murder-scene",
+          "title": "My Chemical Romance: Life on the Murder Scene",
+          "year": 2006,
+          "score": 5.008719467168834,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/my-chemical-romance-life-on-the-murder-scene/"
+        },
+        {
+          "id": "no-half-measures-creating-the-final-season-of-breaking-bad",
+          "title": "No Half Measures: Creating the Final Season of Breaking Bad",
+          "year": 2013,
+          "score": 5.00732928236985,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/no-half-measures-creating-the-final-season-of-breaking-bad/"
+        },
+        {
+          "id": "the-office-retrospective",
+          "title": "The Office Retrospective",
+          "year": 2013,
+          "score": 5.004174751195032,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/the-office-retrospective/"
+        }
+      ],
+      "warnings": [
+        "Há recomendações com pontuações fora da escala de 0,5 a 5: a ordenação usa a pontuação bruta e a nota estimada é limitada à escala. Essa nota não representa confiança na previsão.",
+        "Metadados necessários aos filtros estão ausentes em parte do catálogo; esses candidatos foram excluídos.",
+        "Há filmes importados que não puderam ser identificados com segurança; consulte diagnostics.unmatched. A exclusão de assistidos se aplica aos filmes identificados."
+      ],
+      "diagnostics": {
+        "watched_collected": 143,
+        "ratings_found": 135,
+        "movies_matched": 131,
+        "ratings_used": 123,
+        "ratings_matched": 123,
+        "ratings_without_support": 0,
+        "match_ratio": 0.9111111111111111,
+        "personalization_ratio": 0.9111111111111111,
+        "raw_scores_outside_scale": 30,
+        "estimated_ratings_clipped": 10
+      }
+    },
+    "unrestricted": {
+      "model_version": "letterboxd-2026-mf64-64089fce-v1-mainstream-r1-v2",
+      "filters": {
+        "profile": "unrestricted",
+        "min_runtime_minutes": 0,
+        "min_letterboxd_ratings": 0,
+        "exclude_concerts": false,
+        "candidate_total": 133231,
+        "candidate_eligible": 133231,
+        "candidate_excluded": 0,
+        "candidate_unseen": 133100,
+        "candidate_watched": 131,
+        "excluded_by_reason": {
+          "runtime_below_minimum": 0,
+          "runtime_missing": 0,
+          "ratings_below_minimum": 0,
+          "ratings_missing": 0,
+          "concert": 0
+        },
+        "reason_counts_overlap": true,
+        "concert_status_unknown": 132960
+      },
+      "recommendations": [
+        {
+          "id": "michael-jackson-live-at-wembley-july-16-1988",
+          "title": "Michael Jackson: Live at Wembley July 16, 1988",
+          "year": 1988,
+          "score": 5.461915464385529,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/michael-jackson-live-at-wembley-july-16-1988/"
+        },
+        {
+          "id": "six-feet-under-in-memoriam",
+          "title": "Six Feet Under: In Memoriam",
+          "year": 2005,
+          "score": 5.431168687791196,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/six-feet-under-in-memoriam/"
+        },
+        {
+          "id": "the-1975-at-their-very-best-live-from-madison-square-garden",
+          "title": "The 1975 'At Their Very Best' Live from Madison Square Garden",
+          "year": 2022,
+          "score": 5.417164168545582,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/the-1975-at-their-very-best-live-from-madison-square-garden/"
+        },
+        {
+          "id": "the-5-seconds-of-summer-show",
+          "title": "The 5 Seconds of Summer Show",
+          "year": 2021,
+          "score": 5.3815736069223785,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/the-5-seconds-of-summer-show/"
+        },
+        {
+          "id": "pirates-of-the-caribbean-the-curse-of-the-black-pearl",
+          "title": "Pirates of the Caribbean: The Curse of the Black Pearl",
+          "year": 2003,
+          "score": 5.317600955121224,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/pirates-of-the-caribbean-the-curse-of-the-black-pearl/"
+        },
+        {
+          "id": "bts-permission-to-dance-on-stage-la",
+          "title": "BTS: Permission to Dance on Stage - LA",
+          "year": 2022,
+          "score": 5.270971693926592,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/bts-permission-to-dance-on-stage-la/"
+        },
+        {
+          "id": "the-pop-out-ken-friends",
+          "title": "The Pop Out: Ken & Friends",
+          "year": 2024,
+          "score": 5.229801015778228,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/the-pop-out-ken-friends/"
+        },
+        {
+          "id": "goodbye-farewell-amen",
+          "title": "M*A*S*H: Goodbye, Farewell and Amen",
+          "year": 1983,
+          "score": 5.221692969560156,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/goodbye-farewell-amen/"
+        },
+        {
+          "id": "the-paley-center-salutes-the-good-place",
+          "title": "The Paley Center Salutes The Good Place",
+          "year": 2019,
+          "score": 5.188092393489137,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/the-paley-center-salutes-the-good-place/"
+        },
+        {
+          "id": "riceboy-sleeps",
+          "title": "Riceboy Sleeps",
+          "year": 2022,
+          "score": 5.18587570673599,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/riceboy-sleeps/"
+        }
+      ],
+      "warnings": [
+        "Há recomendações com pontuações fora da escala de 0,5 a 5: a ordenação usa a pontuação bruta e a nota estimada é limitada à escala. Essa nota não representa confiança na previsão.",
+        "Há filmes importados que não puderam ser identificados com segurança; consulte diagnostics.unmatched. A exclusão de assistidos se aplica aos filmes identificados."
+      ],
+      "diagnostics": {
+        "watched_collected": 143,
+        "ratings_found": 135,
+        "movies_matched": 131,
+        "ratings_used": 123,
+        "ratings_matched": 123,
+        "ratings_without_support": 0,
+        "match_ratio": 0.9111111111111111,
+        "personalization_ratio": 0.9111111111111111,
+        "raw_scores_outside_scale": 62,
+        "estimated_ratings_clipped": 10
+      }
+    },
+    "explicit_defaults": {
+      "model_version": "letterboxd-2026-mf64-64089fce-v1-mainstream-r1-v2",
+      "filters": {
+        "profile": "mainstream",
+        "min_runtime_minutes": 60,
+        "min_letterboxd_ratings": 10000,
+        "exclude_concerts": true,
+        "candidate_total": 133231,
+        "candidate_eligible": 13546,
+        "candidate_excluded": 119685,
+        "candidate_unseen": 13415,
+        "candidate_watched": 131,
+        "excluded_by_reason": {
+          "runtime_below_minimum": 28057,
+          "runtime_missing": 5091,
+          "ratings_below_minimum": 85504,
+          "ratings_missing": 33504,
+          "concert": 271
+        },
+        "reason_counts_overlap": true,
+        "concert_status_unknown": 132960
+      },
+      "recommendations": [
+        {
+          "id": "pirates-of-the-caribbean-the-curse-of-the-black-pearl",
+          "title": "Pirates of the Caribbean: The Curse of the Black Pearl",
+          "year": 2003,
+          "score": 5.317600955121224,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/pirates-of-the-caribbean-the-curse-of-the-black-pearl/"
+        },
+        {
+          "id": "riceboy-sleeps",
+          "title": "Riceboy Sleeps",
+          "year": 2022,
+          "score": 5.18587570673599,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/riceboy-sleeps/"
+        },
+        {
+          "id": "twenty-one-pilots-more-than-we-ever-imagined",
+          "title": "Twenty One Pilots: More Than We Ever Imagined",
+          "year": 2026,
+          "score": 5.156531356037956,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/twenty-one-pilots-more-than-we-ever-imagined/"
+        },
+        {
+          "id": "playing",
+          "title": "Playing",
+          "year": 2007,
+          "score": 5.1057822579658545,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/playing/"
+        },
+        {
+          "id": "knives-out-2019",
+          "title": "Knives Out",
+          "year": 2019,
+          "score": 5.07772309502848,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/knives-out-2019/"
+        },
+        {
+          "id": "attack-on-titan-the-final-chapters-special-2",
+          "title": "Attack on Titan The Final Chapters: Special 2",
+          "year": 2023,
+          "score": 5.074805645117232,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/attack-on-titan-the-final-chapters-special-2/"
+        },
+        {
+          "id": "spider-man-across-the-spider-verse",
+          "title": "Spider-Man: Across the Spider-Verse",
+          "year": 2023,
+          "score": 5.030450601055196,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/spider-man-across-the-spider-verse/"
+        },
+        {
+          "id": "my-chemical-romance-life-on-the-murder-scene",
+          "title": "My Chemical Romance: Life on the Murder Scene",
+          "year": 2006,
+          "score": 5.008719467168834,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/my-chemical-romance-life-on-the-murder-scene/"
+        },
+        {
+          "id": "no-half-measures-creating-the-final-season-of-breaking-bad",
+          "title": "No Half Measures: Creating the Final Season of Breaking Bad",
+          "year": 2013,
+          "score": 5.00732928236985,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/no-half-measures-creating-the-final-season-of-breaking-bad/"
+        },
+        {
+          "id": "the-office-retrospective",
+          "title": "The Office Retrospective",
+          "year": 2013,
+          "score": 5.004174751195032,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/the-office-retrospective/"
+        }
+      ],
+      "warnings": [
+        "Há recomendações com pontuações fora da escala de 0,5 a 5: a ordenação usa a pontuação bruta e a nota estimada é limitada à escala. Essa nota não representa confiança na previsão.",
+        "Metadados necessários aos filtros estão ausentes em parte do catálogo; esses candidatos foram excluídos.",
+        "Há filmes importados que não puderam ser identificados com segurança; consulte diagnostics.unmatched. A exclusão de assistidos se aplica aos filmes identificados."
+      ],
+      "diagnostics": {
+        "watched_collected": 143,
+        "ratings_found": 135,
+        "movies_matched": 131,
+        "ratings_used": 123,
+        "ratings_matched": 123,
+        "ratings_without_support": 0,
+        "match_ratio": 0.9111111111111111,
+        "personalization_ratio": 0.9111111111111111,
+        "raw_scores_outside_scale": 30,
+        "estimated_ratings_clipped": 10
+      }
+    },
+    "empty": {
+      "model_version": "letterboxd-2026-mf64-64089fce-v1-mainstream-r1-v2",
+      "filters": {
+        "profile": "mainstream",
+        "min_runtime_minutes": 60,
+        "min_letterboxd_ratings": 1000000000,
+        "exclude_concerts": true,
+        "candidate_total": 133231,
+        "candidate_eligible": 0,
+        "candidate_excluded": 133231,
+        "candidate_unseen": 0,
+        "candidate_watched": 0,
+        "excluded_by_reason": {
+          "runtime_below_minimum": 28057,
+          "runtime_missing": 5091,
+          "ratings_below_minimum": 99727,
+          "ratings_missing": 33504,
+          "concert": 271
+        },
+        "reason_counts_overlap": true,
+        "concert_status_unknown": 132960
+      },
+      "recommendations": [],
+      "warnings": [
+        "Nenhum candidato atende aos filtros após excluir os assistidos; os filtros não foram relaxados. Consulte filters para contagens e motivos.",
+        "Metadados necessários aos filtros estão ausentes em parte do catálogo; esses candidatos foram excluídos.",
+        "Há filmes importados que não puderam ser identificados com segurança; consulte diagnostics.unmatched. A exclusão de assistidos se aplica aos filmes identificados."
+      ],
+      "diagnostics": {
+        "watched_collected": 143,
+        "ratings_found": 135,
+        "movies_matched": 131,
+        "ratings_used": 123,
+        "ratings_matched": 123,
+        "ratings_without_support": 0,
+        "match_ratio": 0.9111111111111111,
+        "personalization_ratio": 0.9111111111111111,
+        "raw_scores_outside_scale": 0,
+        "estimated_ratings_clipped": 0
+      }
+    },
+    "relaxed": {
+      "model_version": "letterboxd-2026-mf64-64089fce-v1-mainstream-r1-v2",
+      "filters": {
+        "profile": "mainstream",
+        "min_runtime_minutes": 0,
+        "min_letterboxd_ratings": 0,
+        "exclude_concerts": false,
+        "candidate_total": 133231,
+        "candidate_eligible": 133231,
+        "candidate_excluded": 0,
+        "candidate_unseen": 133100,
+        "candidate_watched": 131,
+        "excluded_by_reason": {
+          "runtime_below_minimum": 0,
+          "runtime_missing": 0,
+          "ratings_below_minimum": 0,
+          "ratings_missing": 0,
+          "concert": 0
+        },
+        "reason_counts_overlap": true,
+        "concert_status_unknown": 132960
+      },
+      "recommendations": [
+        {
+          "id": "michael-jackson-live-at-wembley-july-16-1988",
+          "title": "Michael Jackson: Live at Wembley July 16, 1988",
+          "year": 1988,
+          "score": 5.461915464385529,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/michael-jackson-live-at-wembley-july-16-1988/"
+        },
+        {
+          "id": "six-feet-under-in-memoriam",
+          "title": "Six Feet Under: In Memoriam",
+          "year": 2005,
+          "score": 5.431168687791196,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/six-feet-under-in-memoriam/"
+        },
+        {
+          "id": "the-1975-at-their-very-best-live-from-madison-square-garden",
+          "title": "The 1975 'At Their Very Best' Live from Madison Square Garden",
+          "year": 2022,
+          "score": 5.417164168545582,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/the-1975-at-their-very-best-live-from-madison-square-garden/"
+        },
+        {
+          "id": "the-5-seconds-of-summer-show",
+          "title": "The 5 Seconds of Summer Show",
+          "year": 2021,
+          "score": 5.3815736069223785,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/the-5-seconds-of-summer-show/"
+        },
+        {
+          "id": "pirates-of-the-caribbean-the-curse-of-the-black-pearl",
+          "title": "Pirates of the Caribbean: The Curse of the Black Pearl",
+          "year": 2003,
+          "score": 5.317600955121224,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/pirates-of-the-caribbean-the-curse-of-the-black-pearl/"
+        },
+        {
+          "id": "bts-permission-to-dance-on-stage-la",
+          "title": "BTS: Permission to Dance on Stage - LA",
+          "year": 2022,
+          "score": 5.270971693926592,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/bts-permission-to-dance-on-stage-la/"
+        },
+        {
+          "id": "the-pop-out-ken-friends",
+          "title": "The Pop Out: Ken & Friends",
+          "year": 2024,
+          "score": 5.229801015778228,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/the-pop-out-ken-friends/"
+        },
+        {
+          "id": "goodbye-farewell-amen",
+          "title": "M*A*S*H: Goodbye, Farewell and Amen",
+          "year": 1983,
+          "score": 5.221692969560156,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/goodbye-farewell-amen/"
+        },
+        {
+          "id": "the-paley-center-salutes-the-good-place",
+          "title": "The Paley Center Salutes The Good Place",
+          "year": 2019,
+          "score": 5.188092393489137,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/the-paley-center-salutes-the-good-place/"
+        },
+        {
+          "id": "riceboy-sleeps",
+          "title": "Riceboy Sleeps",
+          "year": 2022,
+          "score": 5.18587570673599,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/riceboy-sleeps/"
+        }
+      ],
+      "warnings": [
+        "Há recomendações com pontuações fora da escala de 0,5 a 5: a ordenação usa a pontuação bruta e a nota estimada é limitada à escala. Essa nota não representa confiança na previsão.",
+        "Há filmes importados que não puderam ser identificados com segurança; consulte diagnostics.unmatched. A exclusão de assistidos se aplica aos filmes identificados."
+      ],
+      "diagnostics": {
+        "watched_collected": 143,
+        "ratings_found": 135,
+        "movies_matched": 131,
+        "ratings_used": 123,
+        "ratings_matched": 123,
+        "ratings_without_support": 0,
+        "match_ratio": 0.9111111111111111,
+        "personalization_ratio": 0.9111111111111111,
+        "raw_scores_outside_scale": 62,
+        "estimated_ratings_clipped": 10
+      }
+    }
+  },
+  "no_persistent_server_started": true
+}

@@ -1,0 +1,12 @@
+{
+  "frontend_http": 200,
+  "csv_http": 200,
+  "zip_http": 200,
+  "equivalent": true,
+  "recommendations": 10,
+  "ratings_used": 123,
+  "details_http": 200,
+  "metadata_status": "local",
+  "browser_visual_qa": "unavailable",
+  "tmdb_live_validation": "not_configured"
+}

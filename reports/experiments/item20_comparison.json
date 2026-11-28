@@ -1,0 +1,367 @@
+{
+  "status": "complete",
+  "winner_selected_on_validation": "factorization",
+  "elapsed_seconds": 3868.2652854919434,
+  "comparison_note": "Unequal training volumes; identical validation/test. Algorithm and data-volume effects are confounded.",
+  "validation": {
+    "popularity": {
+      "model": "popularity",
+      "split": 1,
+      "users_with_context": 26308,
+      "users_with_relevant_queries": 26295,
+      "excluded_no_relevant_queries": 13,
+      "ndcg10": 0.010151770215220427,
+      "recall10": 0.004035873885219231,
+      "ndcg95ci": [
+        0.009820711436741559,
+        0.010482514499266259
+      ],
+      "recall95ci": [
+        0.0038642302447232297,
+        0.004249977812061099
+      ],
+      "catalog_coverage": 0.00015762097409761992,
+      "genre_diversity": 0.7040167052410476,
+      "rmse": 0.8066598499204186,
+      "prediction_coverage": 1.0,
+      "mean_user_latency_s": 0.001392462421545346,
+      "seconds": 40.588567316999615,
+      "excluded_insufficient_history": 2,
+      "strata": {
+        "context_5_49": {
+          "users": 428,
+          "ndcg10": 0.004997027481044041,
+          "recall10": 0.007230795348442408
+        },
+        "context_50_199": {
+          "users": 11387,
+          "ndcg10": 0.0053686661407155774,
+          "recall10": 0.00481716188208687
+        },
+        "context_200_plus": {
+          "users": 14493,
+          "ndcg10": 0.014057665524519168,
+          "recall10": 0.003328873598030037
+        },
+        "rare_recall10": 0.0,
+        "supported_recall10": 0.004039363757053511,
+        "release_2024_plus_recall10": 0.001106100661845997
+      },
+      "params": {
+        "alpha": 100
+      },
+      "fit_seconds": 0.94440527200004,
+      "artifact_bytes": 4397097,
+      "training_data": {
+        "fraction_of_train_users": 1.0,
+        "pilot_fraction": 1.0,
+        "users": 210480,
+        "ratings": 105340933,
+        "collaborative_items": 118961,
+        "catalog_items": 133231,
+        "user_ids_sha256": "16e15404ffe4ce04370c509efde7ebdf700b03545477fb4740f3a0f988da4c78",
+        "split_sha256": "d2ff6f8f08fd265f1ed432b0044070d6f797e1eefe9451e62e6fa5cd4dd4c86b",
+        "seed": 42
+      },
+      "supervisor_seconds": 49.37634270600029,
+      "supervisor_peak_rss_bytes": 4581326848
+    },
+    "item": {
+      "model": "item_item",
+      "split": 1,
+      "users_with_context": 26308,
+      "users_with_relevant_queries": 26295,
+      "excluded_no_relevant_queries": 13,
+      "ndcg10": 0.016475896795470013,
+      "recall10": 0.0031581566502798188,
+      "ndcg95ci": [
+        0.01586639311398445,
+        0.017138160929324638
+      ],
+      "recall95ci": [
+        0.003009158282449597,
+        0.00329429627928882
+      ],
+      "catalog_coverage": 0.11774286765092208,
+      "genre_diversity": 0.8002293601455748,
+      "rmse": 0.771410956371781,
+      "prediction_coverage": 1.0,
+      "mean_user_latency_s": 0.016177465972178576,
+      "seconds": 431.1243310530008,
+      "excluded_insufficient_history": 2,
+      "strata": {
+        "context_5_49": {
+          "users": 428,
+          "ndcg10": 0.0005864680840733423,
+          "recall10": 0.0007647058823529412
+        },
+        "context_50_199": {
+          "users": 11387,
+          "ndcg10": 0.0037095229710124287,
+          "recall10": 0.002404040727196044
+        },
+        "context_200_plus": {
+          "users": 14493,
+          "ndcg10": 0.02696344541916404,
+          "recall10": 0.0038203241403297074
+        },
+        "rare_recall10": 0.0,
+        "supported_recall10": 0.0031870844840277946,
+        "release_2024_plus_recall10": 0.0021578262089526237
+      },
+      "params": {
+        "k": 200
+      },
+      "fit_seconds": 327.35288816499997,
+      "artifact_bytes": 85179151,
+      "training_data": {
+        "fraction_of_train_users": 0.2,
+        "pilot_fraction": 1.0,
+        "users": 42096,
+        "ratings": 21124258,
+        "collaborative_items": 49365,
+        "catalog_items": 133231,
+        "user_ids_sha256": "ef37ce166ad9614ce91e33a53a38cdfe044fc7a0b948ea9ac8c0ab1a4bd2deb7",
+        "split_sha256": "d2ff6f8f08fd265f1ed432b0044070d6f797e1eefe9451e62e6fa5cd4dd4c86b",
+        "seed": 42
+      },
+      "supervisor_seconds": 766.2643724160007,
+      "supervisor_peak_rss_bytes": 3700207616
+    },
+    "factorization": {
+      "model": "factorization",
+      "split": 1,
+      "users_with_context": 26308,
+      "users_with_relevant_queries": 26295,
+      "excluded_no_relevant_queries": 13,
+      "ndcg10": 0.046504718385456514,
+      "recall10": 0.008822535038680973,
+      "ndcg95ci": [
+        0.04518074646691211,
+        0.0479147334301121
+      ],
+      "recall95ci": [
+        0.00859840929191157,
+        0.009058063430777455
+      ],
+      "catalog_coverage": 0.06974352815786115,
+      "genre_diversity": 0.7523051236539371,
+      "rmse": 0.7575841656757478,
+      "prediction_coverage": 1.0,
+      "mean_user_latency_s": 0.016371337476701903,
+      "seconds": 437.77788078699996,
+      "excluded_insufficient_history": 2,
+      "strata": {
+        "context_5_49": {
+          "users": 428,
+          "ndcg10": 0.0071336504995283745,
+          "recall10": 0.008347338935574228
+        },
+        "context_50_199": {
+          "users": 11387,
+          "ndcg10": 0.011709067198261168,
+          "recall10": 0.006276908240062714
+        },
+        "context_200_plus": {
+          "users": 14493,
+          "ndcg10": 0.07497382950173617,
+          "recall10": 0.010834786086200487
+        },
+        "rare_recall10": 0.0,
+        "supported_recall10": 0.008827283975875882,
+        "release_2024_plus_recall10": 0.010098566976050128
+      },
+      "params": {
+        "factors": 64,
+        "reg": 0.0001
+      },
+      "fit_seconds": 371.74276268500034,
+      "artifact_bytes": 39570363,
+      "training_data": {
+        "fraction_of_train_users": 1.0,
+        "pilot_fraction": 1.0,
+        "users": 210480,
+        "ratings": 105340933,
+        "collaborative_items": 118961,
+        "catalog_items": 133231,
+        "user_ids_sha256": "16e15404ffe4ce04370c509efde7ebdf700b03545477fb4740f3a0f988da4c78",
+        "split_sha256": "d2ff6f8f08fd265f1ed432b0044070d6f797e1eefe9451e62e6fa5cd4dd4c86b",
+        "seed": 42
+      },
+      "supervisor_seconds": 818.3323944069998,
+      "supervisor_peak_rss_bytes": 6842208256
+    }
+  },
+  "paired_validation_differences": {
+    "popularity_minus_item": {
+      "users": 26295,
+      "mean_ndcg10_difference": -0.006324126580249584,
+      "paired_bootstrap95ci": [
+        -0.0070745511716088375,
+        -0.005694723975847737
+      ]
+    },
+    "popularity_minus_factorization": {
+      "users": 26295,
+      "mean_ndcg10_difference": -0.03635294817023609,
+      "paired_bootstrap95ci": [
+        -0.0377239176503059,
+        -0.03492380468756845
+      ]
+    },
+    "item_minus_factorization": {
+      "users": 26295,
+      "mean_ndcg10_difference": -0.030028821589986508,
+      "paired_bootstrap95ci": [
+        -0.03120550762091281,
+        -0.028765718210180216
+      ]
+    }
+  },
+  "test": {
+    "popularity": {
+      "model": "popularity",
+      "split": 2,
+      "users_with_context": 26306,
+      "users_with_relevant_queries": 26296,
+      "excluded_no_relevant_queries": 10,
+      "ndcg10": 0.0101085931977633,
+      "recall10": 0.004023349263988534,
+      "ndcg95ci": [
+        0.009753637286981873,
+        0.010472899046762251
+      ],
+      "recall95ci": [
+        0.00384310799861038,
+        0.004201171350874887
+      ],
+      "catalog_coverage": 0.00015762097409761992,
+      "genre_diversity": 0.7039523443461709,
+      "rmse": 0.8062935261526767,
+      "prediction_coverage": 1.0,
+      "mean_user_latency_s": 0.0013897345527647928,
+      "seconds": 40.35753866400046,
+      "excluded_insufficient_history": 4,
+      "strata": {
+        "context_5_49": {
+          "users": 426,
+          "ndcg10": 0.002285645851323833,
+          "recall10": 0.004058059587471352
+        },
+        "context_50_199": {
+          "users": 11387,
+          "ndcg10": 0.005257980842153015,
+          "recall10": 0.004648612138214935
+        },
+        "context_200_plus": {
+          "users": 14493,
+          "ndcg10": 0.014148514686740664,
+          "recall10": 0.0035311487034305187
+        },
+        "rare_recall10": 0.0,
+        "supported_recall10": 0.004026433553333946,
+        "release_2024_plus_recall10": 0.0011008426228746042
+      },
+      "supervisor_seconds": 47.29607639999995,
+      "supervisor_peak_rss_bytes": 1765777408
+    },
+    "item": {
+      "model": "item_item",
+      "split": 2,
+      "users_with_context": 26306,
+      "users_with_relevant_queries": 26296,
+      "excluded_no_relevant_queries": 10,
+      "ndcg10": 0.016373990831614428,
+      "recall10": 0.003238616008111677,
+      "ndcg95ci": [
+        0.01569079073626151,
+        0.01701083386009807
+      ],
+      "recall95ci": [
+        0.0030762493400253955,
+        0.003397185444130539
+      ],
+      "catalog_coverage": 0.1176077639588384,
+      "genre_diversity": 0.8000001716103217,
+      "rmse": 0.7714136066562111,
+      "prediction_coverage": 1.0,
+      "mean_user_latency_s": 0.016328880042917278,
+      "seconds": 435.02140551999946,
+      "excluded_insufficient_history": 4,
+      "strata": {
+        "context_5_49": {
+          "users": 426,
+          "ndcg10": 0.0016729958030348244,
+          "recall10": 0.0022269756387403444
+        },
+        "context_50_199": {
+          "users": 11387,
+          "ndcg10": 0.0041599325891181335,
+          "recall10": 0.002750724414288838
+        },
+        "context_200_plus": {
+          "users": 14493,
+          "ndcg10": 0.026400102626992928,
+          "recall10": 0.0036515588804889535
+        },
+        "rare_recall10": 0.0,
+        "supported_recall10": 0.00326642720447712,
+        "release_2024_plus_recall10": 0.0022895878622735187
+      },
+      "recovered_after_supervisor_interruption": true,
+      "adoption_peak_rss_bytes": 1914671104,
+      "adoption_seconds": 240.00220309199995,
+      "supervisor_peak_rss_bytes": null
+    },
+    "factorization": {
+      "model": "factorization",
+      "split": 2,
+      "users_with_context": 26306,
+      "users_with_relevant_queries": 26296,
+      "excluded_no_relevant_queries": 10,
+      "ndcg10": 0.046648897722621624,
+      "recall10": 0.008725256835284221,
+      "ndcg95ci": [
+        0.04530305950362122,
+        0.048050401115906596
+      ],
+      "recall95ci": [
+        0.008482714710414679,
+        0.008966812295037933
+      ],
+      "catalog_coverage": 0.06888787144133122,
+      "genre_diversity": 0.7525386622461276,
+      "rmse": 0.7566402299482046,
+      "prediction_coverage": 1.0,
+      "mean_user_latency_s": 0.01753159369585095,
+      "seconds": 468.1222588740002,
+      "excluded_insufficient_history": 4,
+      "strata": {
+        "context_5_49": {
+          "users": 426,
+          "ndcg10": 0.004730171307470434,
+          "recall10": 0.0049721585603938545
+        },
+        "context_50_199": {
+          "users": 11387,
+          "ndcg10": 0.01188538200458568,
+          "recall10": 0.0063025226688228075
+        },
+        "context_200_plus": {
+          "users": 14493,
+          "ndcg10": 0.0751873610140237,
+          "recall10": 0.010738551545029005
+        },
+        "rare_recall10": 0.0,
+        "supported_recall10": 0.008733183866722349,
+        "release_2024_plus_recall10": 0.009503259825555962
+      },
+      "supervisor_seconds": 475.1787323559993,
+      "supervisor_peak_rss_bytes": 1898590208
+    }
+  },
+  "api_model_changed": false,
+  "factorization_epochs_completed": 6,
+  "factorization_best_epoch": 3,
+  "verified_user_disjointness": true
+}

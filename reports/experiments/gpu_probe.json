@@ -1,0 +1,7 @@
+{
+  "torch": "2.15.0+rocm10.2.0",
+  "hip": "7.17.26434",
+  "available": true,
+  "device": "AMD Radeon RX 7600",
+  "functional": true
+}

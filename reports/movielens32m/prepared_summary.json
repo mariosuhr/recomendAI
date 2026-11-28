@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "source": "MovieLens 32M",
+  "source_sha256": "e4a68655d7386b8f95f2f2424b2ff975dfdd15ffd59e0d864a14dca43e99d6ee",
+  "policy": {
+    "min_year": 1965,
+    "min_ratings": 20,
+    "train_before": null,
+    "unknown_year": "catalog_only",
+    "rare_movies": "catalog_only"
+  },
+  "source_ratings": 32000204,
+  "source_movies": 87585,
+  "catalog_movies": 75099,
+  "removed_pre_cutoff_movies": 12486,
+  "rare_catalog_movies": 53539,
+  "unknown_year_catalog_movies": 617,
+  "collaborative_movies": 20943,
+  "collaborative_users": 200942,
+  "collaborative_ratings": 30031614,
+  "matrix_shape": [
+    200942,
+    20943
+  ],
+  "matrix_nnz": 30031614,
+  "matrix_dtype": "uint8",
+  "rating_scale": "rating_x2 stores integer half-stars; convert to float32 and divide by 2 before model calculations",
+  "matrix_memory_bytes": 150961842,
+  "evaluation_status": "prepared_only; not fitted or accuracy-tested; use train-before for temporal evaluation",
+  "created_at": "2026-11-23T21:18:53.709239+00:00",
+  "files_bytes": {
+    "ratings_x2.npz": 60322693,
+    "users.parquet": 1847393,
+    "catalog.parquet": 2523199,
+    "ratings.parquet": 192945538
+  },
+  "validation": {
+    "sparse_counts_match_catalog": true,
+    "encoded_half_stars_range_checked": true,
+    "year_and_support_cutoffs_checked": true
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "config": {
+    "split": 1,
+    "test_split_evaluated": false,
+    "seed": 42,
+    "episode_order_seed": 43,
+    "protocol": "Data.episodes(split=1); 80% context, 20% hidden; relevant >=4; primary eligible-domain denominators plus all-hidden denominators; all supported context retained",
+    "requested_episodes": 24308,
+    "skipped_selection_episodes": 2000,
+    "lambdas": [
+      0.0001,
+      1.0
+    ],
+    "selection_rule": {
+      "primary": "maximize eligible-domain validation NDCG@10 with eligible-domain Recall@10 guardrail",
+      "recall_absolute_tolerance": 0.002,
+      "ndcg_absolute_tolerance": 0.001,
+      "tie_break": "minimum raw hidden RMSE among candidates within NDCG tolerance of best",
+      "fallback": "original training lambda if no guarded candidate remains",
+      "diagnostics_only": "out-of-range rate, top10 saturation and latent signal never select lambda"
+    },
+    "candidate_policy": "mainstream-v3",
+    "candidate_count": 13539,
+    "candidate_mask_sha256": "98b699fd421621b1bdcaa32246e33999e3f35f90e9fd2cc4bd4220099daacf59",
+    "artifact_weights_sha256": "1ec7360a5473a7339e9c053b599b6cad36d54b5ba0faa0bbc9c11da9c8435b37",
+    "training_lambda": 0.0001,
+    "score_clipping_for_ranking": false,
+    "threads": 1,
+    "phase": "confirmation",
+    "fixed_confirmation_lambda": 1.0,
+    "candidate_provenance": {
+      "catalog_parquet_sha256": "dfe6723441b8295c21c91574f5962d1ad5362123d50654844656faf65f0f5976",
+      "input_artifact_catalog_sha256": "d19aa9a48bf26106625bb9757ffaae7d2d2f4a70038ca9bf81cf900d67da4e34",
+      "enriched_catalog_sha256": "bc48c1b1b7f217bfd94c3f6685ff6c2f7000b17f99f46219637aa29a57799da4",
+      "classifier_version": "conservative-concert-v3",
+      "enrichment_code_sha256": "3b70cd3ba6c1935f88acc5561aad9ecef43032ec8a6ac72fb796b0c0fd6b341a",
+      "candidate_policy_code_sha256": "49724c74476e1af2e7ab87c72d59bd0b04258edd6c646774fab7c2faafb04367",
+      "overrides": null,
+      "mask_recomputed_equal": true,
+      "policy": {
+        "profile": "mainstream",
+        "min_runtime_minutes": 60,
+        "min_letterboxd_ratings": 10000,
+        "exclude_concerts": true,
+        "exclude_extras": true,
+        "candidate_total": 133231,
+        "candidate_eligible": 13539,
+        "candidate_excluded": 119692,
+        "excluded_by_reason": {
+          "runtime_below_minimum": 28057,
+          "runtime_missing": 5091,
+          "ratings_below_minimum": 85504,
+          "ratings_missing": 33504,
+          "concert": 343,
+          "extra": 3
+        },
+        "concert_status_unknown": 132885,
+        "reason_counts_overlap": true
+      }
+    },
+    "evaluator_code_sha256": "beb9f234fe46bc930288e18f013430d406b291260386bd71775cdb1e0933c053",
+    "selection_origin": {
+      "report": {
+        "path": "reports/mainstream/foldin_pilot_v2.json",
+        "sha256": "b5ea3f2d9c1d58414258ea2cc792008608aedfe8726fda28bbf7ba04c51911ce"
+      },
+      "config": {
+        "path": "reports/mainstream/foldin_pilot_v2_config.json",
+        "sha256": "69e2de0a0aaa1463f0f6c0ebb0b442f6ec698514eebe8c677609ad9a9292097f"
+      },
+      "reason": "Bounded v3 candidate policy revision: sourced Grounded II, Office and Breaking Bad extras, Twenty One Pilots concert, Music without narrative genres plus concert or literal MTV Unplugged title cues; original pilot lambda=1 remains fixed.",
+      "chosen_lambda": 1.0
+    }
+  },
+  "runtime": {
+    "completed_episodes": 24308,
+    "seconds": 140.67388555100115,
+    "budget_seconds": 600.0,
+    "stopped_by_budget": false,
+    "ordered_user_ids_sha256": "4b1633c0745ceac1275ea45012af84974892cdd6d5b3d1f0b1a3f8503b2880af"
+  },
+  "results": {
+    "0.0001": {
+      "users": 24308,
+      "relevant_users": 24295,
+      "ndcg10": 0.06814871603726039,
+      "recall10": 0.012616217196671005,
+      "eligible_ndcg10": 0.06820981156358928,
+      "eligible_recall10": 0.013526994613434073,
+      "users_with_eligible_positives": 24291,
+      "users_without_eligible_positives": 17,
+      "relevant_item_retention": 0.8975585694770125,
+      "raw_rmse": 0.8675720743529867,
+      "clipped_rmse": 0.7579885954766377,
+      "hidden_ratings": 2405767,
+      "candidate_predictions": 321011890,
+      "raw_outside_fraction": 0.06420140387946378,
+      "top10_saturation_fraction": 0.7949399374691459,
+      "mean_latent_norm": 4.753626127542435,
+      "mean_user_bias": -0.034744881678727635,
+      "mean_personal_signal_std": 0.7690173862820319,
+      "mean_max_raw": 7.297629852394727,
+      "ndcg_paired_delta": 0.0,
+      "ndcg_paired_delta_95ci": [
+        0.0,
+        0.0
+      ],
+      "ndcg_relative_delta": 0.0,
+      "recall_paired_delta": 0.0,
+      "recall_paired_delta_95ci": [
+        0.0,
+        0.0
+      ],
+      "recall_relative_delta": 0.0,
+      "eligible_ndcg_paired_delta": 0.0,
+      "eligible_ndcg_paired_delta_95ci": [
+        0.0,
+        0.0
+      ],
+      "eligible_ndcg_relative_delta": 0.0,
+      "eligible_recall_paired_delta": 0.0,
+      "eligible_recall_paired_delta_95ci": [
+        0.0,
+        0.0
+      ],
+      "eligible_recall_relative_delta": 0.0
+    },
+    "1.0": {
+      "users": 24308,
+      "relevant_users": 24295,
+      "ndcg10": 0.07505044530174204,
+      "recall10": 0.01632065459699301,
+      "eligible_ndcg10": 0.07513696810066368,
+      "eligible_recall10": 0.017393175348348926,
+      "users_with_eligible_positives": 24291,
+      "users_without_eligible_positives": 17,
+      "relevant_item_retention": 0.8975585694770125,
+      "raw_rmse": 0.6989211200290064,
+      "clipped_rmse": 0.6968979341539061,
+      "hidden_ratings": 2405767,
+      "candidate_predictions": 321011890,
+      "raw_outside_fraction": 0.008101076879114976,
+      "top10_saturation_fraction": 0.6790110251768965,
+      "mean_latent_norm": 2.055975209492281,
+      "mean_user_bias": -0.02831219849996529,
+      "mean_personal_signal_std": 0.4004201829153846,
+      "mean_max_raw": 5.459511158194205,
+      "ndcg_paired_delta": 0.006901729264481658,
+      "ndcg_paired_delta_95ci": [
+        0.00638758343086294,
+        0.007387111270138724
+      ],
+      "ndcg_relative_delta": 0.10127453114022177,
+      "recall_paired_delta": 0.0037044374003220096,
+      "recall_paired_delta_95ci": [
+        0.003378944268075591,
+        0.004043296460677174
+      ],
+      "recall_relative_delta": 0.2936250496146726,
+      "eligible_ndcg_paired_delta": 0.006927156537074395,
+      "eligible_ndcg_paired_delta_95ci": [
+        0.006405586314255313,
+        0.007430750350522736
+      ],
+      "eligible_ndcg_relative_delta": 0.1015565998245939,
+      "eligible_recall_paired_delta": 0.003866180734914851,
+      "eligible_recall_paired_delta_95ci": [
+        0.0035285589972830953,
+        0.004195329809338532
+      ],
+      "eligible_recall_relative_delta": 0.2858122476869495
+    }
+  },
+  "chosen_lambda": 1.0,
+  "weights_unchanged": true,
+  "limitation": "Fixed-lambda confirmation skips the first 2000 selection episodes; conditional validation evidence after pilot selection, not a fresh test estimate. Test split is not evaluated."
+}

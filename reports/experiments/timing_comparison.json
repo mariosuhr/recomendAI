@@ -1,0 +1,40 @@
+{
+  "measured_profiles": [
+    {
+      "device": "cpu",
+      "factors": 64,
+      "measured_ratings_per_second": 513518.89423663367,
+      "estimated_train_minutes_20_epochs_with_margin": 102.56772845388045,
+      "estimated_configuration_minutes_including_validation_and_test": 143.28189560064237,
+      "peak_vram_MiB": 0.0
+    },
+    {
+      "device": "cpu",
+      "factors": 128,
+      "measured_ratings_per_second": 257755.0165337422,
+      "estimated_train_minutes_20_epochs_with_margin": 204.34312863550034,
+      "estimated_configuration_minutes_including_validation_and_test": 284.1605521062623,
+      "peak_vram_MiB": 0.0
+    },
+    {
+      "device": "cuda",
+      "factors": 64,
+      "measured_ratings_per_second": 5374246.975096275,
+      "estimated_train_minutes_20_epochs_with_margin": 9.800529589367532,
+      "estimated_configuration_minutes_including_validation_and_test": 50.03893867100934,
+      "peak_vram_MiB": 463.703125
+    },
+    {
+      "device": "cuda",
+      "factors": 128,
+      "measured_ratings_per_second": 2830318.386286025,
+      "estimated_train_minutes_20_epochs_with_margin": 18.60937863217388,
+      "estimated_configuration_minutes_including_validation_and_test": 98.90555954172315,
+      "peak_vram_MiB": 916.93359375
+    }
+  ],
+  "item_training_hours": 29.635737826993466,
+  "item_evaluation_timing_method": "Replicated stratified sample graph; timing only, no quality claim; x2 margin",
+  "full_training_started": false,
+  "tests": "50 passed; original API regressions included"
+}

@@ -1,0 +1,248 @@
+{
+  "status": "complete",
+  "measured_benchmarks": {
+    "gpu_probe": {
+      "torch": "2.15.0+rocm10.2.0",
+      "hip": "7.17.26434",
+      "available": true,
+      "device": "AMD Radeon RX 7600",
+      "functional": true,
+      "supervisor_seconds": 3.053037839999888,
+      "supervisor_peak_rss_bytes": 1114419200
+    },
+    "popularity": {
+      "kind": "popularity",
+      "train_rows": 105340933,
+      "users": 210480,
+      "items": 133231,
+      "training_data": {
+        "fraction_of_train_users": 1.0,
+        "pilot_fraction": 1.0,
+        "users": 210480,
+        "ratings": 105340933,
+        "collaborative_items": 118961,
+        "catalog_items": 133231,
+        "user_ids_sha256": "16e15404ffe4ce04370c509efde7ebdf700b03545477fb4740f3a0f988da4c78",
+        "split_sha256": "d2ff6f8f08fd265f1ed432b0044070d6f797e1eefe9451e62e6fa5cd4dd4c86b",
+        "seed": 42
+      },
+      "training_estimate_s": 1.2565188909993594,
+      "evaluation_estimate_s": 71.27058228478742,
+      "evaluation_sample": {
+        "model": "popularity",
+        "split": 1,
+        "users_with_context": 500,
+        "users_with_relevant_queries": 500,
+        "excluded_no_relevant_queries": 0,
+        "ndcg10": 0.0016216381022751548,
+        "recall10": 0.00036249614554424914,
+        "ndcg95ci": [
+          0.00036681961049680036,
+          0.0033406845363852422
+        ],
+        "recall95ci": [
+          6.447182943482666e-05,
+          0.0007405757455618693
+        ],
+        "catalog_coverage": 9.757488872709804e-05,
+        "genre_diversity": 0.44805185185185176,
+        "rmse": 0.79010120415443,
+        "prediction_coverage": 1.0,
+        "mean_user_latency_s": 0.0014133802899777947,
+        "seconds": 0.9029593599998407,
+        "excluded_insufficient_history": 2,
+        "strata": {
+          "context_5_49": {
+            "users": 5,
+            "ndcg10": 0.0,
+            "recall10": 0.0
+          },
+          "context_50_199": {
+            "users": 226,
+            "ndcg10": 0.0004869286865001774,
+            "recall10": 0.00022123893805309737
+          },
+          "context_200_plus": {
+            "users": 269,
+            "ndcg10": 0.002605104713712035,
+            "recall10": 0.00048791105119748917
+          },
+          "rare_recall10": 0.0,
+          "supported_recall10": 0.00036253251579338537,
+          "release_2024_plus_recall10": 0.0019081458086590342
+        }
+      },
+      "peak_rss_bytes": 3899572224,
+      "seconds": 3.7022677429995383,
+      "supervisor_seconds": 8.648168918999545,
+      "supervisor_peak_rss_bytes": 3644096512
+    },
+    "item": {
+      "kind": "item",
+      "train_rows": 21124258,
+      "users": 42096,
+      "items": 133231,
+      "training_data": {
+        "fraction_of_train_users": 0.2,
+        "pilot_fraction": 1.0,
+        "users": 42096,
+        "ratings": 21124258,
+        "collaborative_items": 49365,
+        "catalog_items": 133231,
+        "user_ids_sha256": "ef37ce166ad9614ce91e33a53a38cdfe044fc7a0b948ea9ac8c0ab1a4bd2deb7",
+        "split_sha256": "d2ff6f8f08fd265f1ed432b0044070d6f797e1eefe9451e62e6fa5cd4dd4c86b",
+        "seed": 42
+      },
+      "evaluation_estimate_s": 915.3081910452366,
+      "evaluation_timing_method": "Replicated stratified sample graph; timing only, no quality claim; x2 margin",
+      "blocks": [
+        {
+          "items": 32,
+          "seconds": 0.09268107699972461,
+          "stratum_items": 16455
+        },
+        {
+          "items": 32,
+          "seconds": 0.13621987199985597,
+          "stratum_items": 16455
+        },
+        {
+          "items": 32,
+          "seconds": 0.5173817069999131,
+          "stratum_items": 16455
+        }
+      ],
+      "training_estimate_s": 575.6288017721096,
+      "uncertainty": "stratified block extrapolation x1.5; not a training result",
+      "peak_rss_bytes": 3246125056,
+      "seconds": 13.258138894000695,
+      "supervisor_seconds": 18.315905234999263,
+      "supervisor_peak_rss_bytes": 3179360256
+    },
+    "cpu": {
+      "kind": "cpu",
+      "train_rows": 105340933,
+      "users": 210480,
+      "items": 133231,
+      "training_data": {
+        "fraction_of_train_users": 1.0,
+        "pilot_fraction": 1.0,
+        "users": 210480,
+        "ratings": 105340933,
+        "collaborative_items": 118961,
+        "catalog_items": 133231,
+        "user_ids_sha256": "16e15404ffe4ce04370c509efde7ebdf700b03545477fb4740f3a0f988da4c78",
+        "split_sha256": "d2ff6f8f08fd265f1ed432b0044070d6f797e1eefe9451e62e6fa5cd4dd4c86b",
+        "seed": 42
+      },
+      "profiles": [
+        {
+          "factors": 64,
+          "ratings_per_second": 504424.5963708737,
+          "batch": 65536,
+          "training_estimate_s": 6265.015648992006,
+          "evaluation_estimate_s": 708.1056906524141,
+          "peak_vram_bytes": 0,
+          "evaluation_purpose": "Timing only; partial benchmark training, no model quality claim"
+        },
+        {
+          "factors": 128,
+          "ratings_per_second": 249340.88586865462,
+          "batch": 65536,
+          "training_estimate_s": 12674.327272843308,
+          "evaluation_estimate_s": 1439.4898791978164,
+          "peak_vram_bytes": 0,
+          "evaluation_purpose": "Timing only; partial benchmark training, no model quality claim"
+        }
+      ],
+      "training_estimate_s": 12674.327272843308,
+      "evaluation_estimate_s": 1439.4898791978164,
+      "peak_vram_bytes": 0,
+      "peak_rss_bytes": 4881895424,
+      "seconds": 96.84965155899954,
+      "supervisor_seconds": 102.12810083400018,
+      "supervisor_peak_rss_bytes": 4486004736
+    },
+    "cuda": {
+      "kind": "cuda",
+      "train_rows": 105340933,
+      "users": 210480,
+      "items": 133231,
+      "training_data": {
+        "fraction_of_train_users": 1.0,
+        "pilot_fraction": 1.0,
+        "users": 210480,
+        "ratings": 105340933,
+        "collaborative_items": 118961,
+        "catalog_items": 133231,
+        "user_ids_sha256": "16e15404ffe4ce04370c509efde7ebdf700b03545477fb4740f3a0f988da4c78",
+        "split_sha256": "d2ff6f8f08fd265f1ed432b0044070d6f797e1eefe9451e62e6fa5cd4dd4c86b",
+        "seed": 42
+      },
+      "profiles": [
+        {
+          "factors": 64,
+          "ratings_per_second": 5352630.782904458,
+          "batch": 65536,
+          "training_estimate_s": 590.4064969497465,
+          "evaluation_estimate_s": 703.7370235232994,
+          "peak_vram_bytes": 486227968,
+          "evaluation_purpose": "Timing only; partial benchmark training, no model quality claim"
+        },
+        {
+          "factors": 128,
+          "ratings_per_second": 2783661.7573005743,
+          "batch": 65536,
+          "training_estimate_s": 1135.2772949916864,
+          "evaluation_estimate_s": 1482.1838274360955,
+          "peak_vram_bytes": 961474560,
+          "evaluation_purpose": "Timing only; partial benchmark training, no model quality claim"
+        }
+      ],
+      "training_estimate_s": 1135.2772949916864,
+      "evaluation_estimate_s": 1482.1838274360955,
+      "peak_vram_bytes": 961474560,
+      "peak_rss_bytes": 5269221376,
+      "seconds": 96.59493488599946,
+      "supervisor_seconds": 101.96439350299988,
+      "supervisor_peak_rss_bytes": 5270196224
+    }
+  },
+  "budget_decision": {
+    "allowed": true,
+    "device": "cuda",
+    "conservative_stage_seconds": {
+      "popularity": 143.7976834605742,
+      "item": 2406.245183862583,
+      "factorization": 6353.060118903932
+    },
+    "conservative_total_seconds": 13565.059472422632,
+    "reasons": [],
+    "revision_options": [
+      "Use 64 factors and early stopping, retaining the fixed test cohort.",
+      "Benchmark an approximate-neighbor alternative if exact item-item exceeds budget.",
+      "Evaluate a smaller training-user cohort only after an explicit revised plan."
+    ]
+  },
+  "item_cohort": {
+    "fraction_of_train_users": 0.2,
+    "pilot_fraction": 1.0,
+    "users": 42096,
+    "ratings": 21124258,
+    "collaborative_items": 49365,
+    "catalog_items": 133231,
+    "user_ids_sha256": "ef37ce166ad9614ce91e33a53a38cdfe044fc7a0b948ea9ac8c0ab1a4bd2deb7",
+    "split_sha256": "d2ff6f8f08fd265f1ed432b0044070d6f797e1eefe9451e62e6fa5cd4dd4c86b",
+    "seed": 42,
+    "selection": "Random whole training users without replacement; validation/test unchanged",
+    "comparison": "Item-item subset versus full-training popularity and factorization; unequal training volumes"
+  },
+  "test_partition_consumed": true,
+  "api_model_changed": false,
+  "comparison_note": "Item-item trained on 20% of training users; popularity and factorization on 100%. Identical validation/test cohorts.",
+  "winner": "factorization",
+  "actual_elapsed_seconds_approx": 3868.2652854919434,
+  "recovered_after_server_restart": true,
+  "comparison_report": "reports/experiments/item20_comparison.md",
+  "tests_passed": 55
+}

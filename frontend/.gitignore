@@ -1,0 +1,21 @@
+# Dependencies and generated output
+/node_modules/
+/dist/
+/out-tsc/
+/.angular/
+/coverage/
+
+# Local logs and editor state
+npm-debug.log*
+yarn-error.log*
+.idea/
+.history/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/tasks.json
+!.vscode/launch.json
+
+# Local credentials
+.env
+.env.*
+!.env.example

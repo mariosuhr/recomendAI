@@ -1,0 +1,297 @@
+{
+  "health": {
+    "status": "ok",
+    "model_version": "letterboxd-2026-mf64-64089fce-v1-mainstream-r1-v3",
+    "algorithm": "matrix_factorization",
+    "catalog_movies": 133231,
+    "personalized_movies": 118961
+  },
+  "default_model_dir": "artifacts/letterboxd-factorization-mainstream-v3",
+  "inputs": {
+    "ratings_sha256": "b188d34700695e81bb3456599a4fe080c845bfc64478754abffa640dd5a25044",
+    "watched_sha256": "c724c1f97666e1d5ffbef4825a8c55d51067906e709ffd8d645a0679ee448910"
+  },
+  "checks": {
+    "mainstream": {
+      "model_version": "letterboxd-2026-mf64-64089fce-v1-mainstream-r1-v3",
+      "filters": {
+        "profile": "mainstream",
+        "min_runtime_minutes": 60,
+        "min_letterboxd_ratings": 10000,
+        "exclude_concerts": true,
+        "exclude_extras": true,
+        "candidate_total": 133231,
+        "candidate_eligible": 13539,
+        "candidate_excluded": 119692,
+        "candidate_unseen": 13408,
+        "candidate_watched": 131,
+        "excluded_by_reason": {
+          "runtime_below_minimum": 28057,
+          "runtime_missing": 5091,
+          "ratings_below_minimum": 85504,
+          "ratings_missing": 33504,
+          "concert": 343,
+          "extra": 3
+        },
+        "reason_counts_overlap": true,
+        "concert_status_unknown": 132885
+      },
+      "recommendations": [
+        {
+          "id": "pirates-of-the-caribbean-the-curse-of-the-black-pearl",
+          "title": "Pirates of the Caribbean: The Curse of the Black Pearl",
+          "year": 2003,
+          "score": 5.317600955121224,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/pirates-of-the-caribbean-the-curse-of-the-black-pearl/"
+        },
+        {
+          "id": "riceboy-sleeps",
+          "title": "Riceboy Sleeps",
+          "year": 2022,
+          "score": 5.18587570673599,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/riceboy-sleeps/"
+        },
+        {
+          "id": "playing",
+          "title": "Playing",
+          "year": 2007,
+          "score": 5.1057822579658545,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/playing/"
+        },
+        {
+          "id": "knives-out-2019",
+          "title": "Knives Out",
+          "year": 2019,
+          "score": 5.07772309502848,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/knives-out-2019/"
+        },
+        {
+          "id": "attack-on-titan-the-final-chapters-special-2",
+          "title": "Attack on Titan The Final Chapters: Special 2",
+          "year": 2023,
+          "score": 5.074805645117232,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/attack-on-titan-the-final-chapters-special-2/"
+        },
+        {
+          "id": "spider-man-across-the-spider-verse",
+          "title": "Spider-Man: Across the Spider-Verse",
+          "year": 2023,
+          "score": 5.030450601055196,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/spider-man-across-the-spider-verse/"
+        },
+        {
+          "id": "my-chemical-romance-life-on-the-murder-scene",
+          "title": "My Chemical Romance: Life on the Murder Scene",
+          "year": 2006,
+          "score": 5.008719467168834,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/my-chemical-romance-life-on-the-murder-scene/"
+        },
+        {
+          "id": "the-holdovers",
+          "title": "The Holdovers",
+          "year": 2023,
+          "score": 4.982760488470861,
+          "estimated_rating": 4.982760488470861,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/the-holdovers/"
+        },
+        {
+          "id": "the-empire-strikes-back",
+          "title": "The Empire Strikes Back",
+          "year": 1980,
+          "score": 4.9782936176548915,
+          "estimated_rating": 4.9782936176548915,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/the-empire-strikes-back/"
+        },
+        {
+          "id": "national-theatre-live-prima-facie",
+          "title": "National Theatre Live: Prima Facie",
+          "year": 2022,
+          "score": 4.977157495796048,
+          "estimated_rating": 4.977157495796048,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/national-theatre-live-prima-facie/"
+        }
+      ],
+      "diagnostics": {
+        "watched_collected": 143,
+        "ratings_found": 135,
+        "movies_matched": 131,
+        "ratings_used": 123,
+        "ratings_matched": 123,
+        "ratings_without_support": 0,
+        "match_ratio": 0.9111111111111111,
+        "personalization_ratio": 0.9111111111111111,
+        "raw_scores_outside_scale": 26,
+        "estimated_ratings_clipped": 7
+      },
+      "warnings": [
+        "Há recomendações com pontuações fora da escala de 0,5 a 5: a ordenação usa a pontuação bruta e a nota estimada é limitada à escala. Essa nota não representa confiança na previsão.",
+        "Metadados necessários aos filtros estão ausentes em parte do catálogo; esses candidatos foram excluídos.",
+        "Há filmes importados que não puderam ser identificados com segurança; consulte diagnostics.unmatched. A exclusão de assistidos se aplica aos filmes identificados."
+      ]
+    },
+    "mainstream_100000": {
+      "model_version": "letterboxd-2026-mf64-64089fce-v1-mainstream-r1-v3",
+      "filters": {
+        "profile": "mainstream",
+        "min_runtime_minutes": 60,
+        "min_letterboxd_ratings": 100000,
+        "exclude_concerts": true,
+        "exclude_extras": true,
+        "candidate_total": 133231,
+        "candidate_eligible": 3516,
+        "candidate_excluded": 129715,
+        "candidate_unseen": 3392,
+        "candidate_watched": 124,
+        "excluded_by_reason": {
+          "runtime_below_minimum": 28057,
+          "runtime_missing": 5091,
+          "ratings_below_minimum": 96165,
+          "ratings_missing": 33504,
+          "concert": 343,
+          "extra": 3
+        },
+        "reason_counts_overlap": true,
+        "concert_status_unknown": 132885
+      },
+      "recommendations": [
+        {
+          "id": "pirates-of-the-caribbean-the-curse-of-the-black-pearl",
+          "title": "Pirates of the Caribbean: The Curse of the Black Pearl",
+          "year": 2003,
+          "score": 5.317600955121224,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/pirates-of-the-caribbean-the-curse-of-the-black-pearl/"
+        },
+        {
+          "id": "knives-out-2019",
+          "title": "Knives Out",
+          "year": 2019,
+          "score": 5.07772309502848,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/knives-out-2019/"
+        },
+        {
+          "id": "attack-on-titan-the-final-chapters-special-2",
+          "title": "Attack on Titan The Final Chapters: Special 2",
+          "year": 2023,
+          "score": 5.074805645117232,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/attack-on-titan-the-final-chapters-special-2/"
+        },
+        {
+          "id": "spider-man-across-the-spider-verse",
+          "title": "Spider-Man: Across the Spider-Verse",
+          "year": 2023,
+          "score": 5.030450601055196,
+          "estimated_rating": 5.0,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/spider-man-across-the-spider-verse/"
+        },
+        {
+          "id": "the-holdovers",
+          "title": "The Holdovers",
+          "year": 2023,
+          "score": 4.982760488470861,
+          "estimated_rating": 4.982760488470861,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/the-holdovers/"
+        },
+        {
+          "id": "the-empire-strikes-back",
+          "title": "The Empire Strikes Back",
+          "year": 1980,
+          "score": 4.9782936176548915,
+          "estimated_rating": 4.9782936176548915,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/the-empire-strikes-back/"
+        },
+        {
+          "id": "rrr",
+          "title": "RRR",
+          "year": 2022,
+          "score": 4.928447776413014,
+          "estimated_rating": 4.928447776413014,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/rrr/"
+        },
+        {
+          "id": "star-wars",
+          "title": "Star Wars",
+          "year": 1977,
+          "score": 4.919696446005355,
+          "estimated_rating": 4.919696446005355,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/star-wars/"
+        },
+        {
+          "id": "when-harry-met-sally",
+          "title": "When Harry Met Sally...",
+          "year": 1989,
+          "score": 4.911995970654422,
+          "estimated_rating": 4.911995970654422,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/when-harry-met-sally/"
+        },
+        {
+          "id": "how-to-make-millions-before-grandma-dies",
+          "title": "How to Make Millions Before Grandma Dies",
+          "year": 2024,
+          "score": 4.905398181799827,
+          "estimated_rating": 4.905398181799827,
+          "fallback": false,
+          "letterboxd_url": "https://letterboxd.com/film/how-to-make-millions-before-grandma-dies/"
+        }
+      ],
+      "diagnostics": {
+        "watched_collected": 143,
+        "ratings_found": 135,
+        "movies_matched": 131,
+        "ratings_used": 123,
+        "ratings_matched": 123,
+        "ratings_without_support": 0,
+        "match_ratio": 0.9111111111111111,
+        "personalization_ratio": 0.9111111111111111,
+        "raw_scores_outside_scale": 17,
+        "estimated_ratings_clipped": 4
+      },
+      "warnings": [
+        "Há recomendações com pontuações fora da escala de 0,5 a 5: a ordenação usa a pontuação bruta e a nota estimada é limitada à escala. Essa nota não representa confiança na previsão.",
+        "Metadados necessários aos filtros estão ausentes em parte do catálogo; esses candidatos foram excluídos.",
+        "Há filmes importados que não puderam ser identificados com segurança; consulte diagnostics.unmatched. A exclusão de assistidos se aplica aos filmes identificados."
+      ]
+    }
+  },
+  "assertions": {
+    "watched_excluded": true,
+    "filters_checked_against_bundle": true,
+    "ten_results_per_profile": true,
+    "testclient_only_no_server": true,
+    "raw_history_saved": false
+  },
+  "weights_checksums": {
+    "letterboxd-factorization": "1ec7360a5473a7339e9c053b599b6cad36d54b5ba0faa0bbc9c11da9c8435b37",
+    "letterboxd-factorization-mainstream": "1ec7360a5473a7339e9c053b599b6cad36d54b5ba0faa0bbc9c11da9c8435b37",
+    "letterboxd-factorization-mainstream-v3": "1ec7360a5473a7339e9c053b599b6cad36d54b5ba0faa0bbc9c11da9c8435b37"
+  },
+  "limitations": "Unknown content kinds remain eligible (132885 catalog movies); concert/extra recall is incomplete. Music documentaries and narrative films are preserved. Conditional validation after original pilot selection; no split2/test evaluation and no retraining."
+}

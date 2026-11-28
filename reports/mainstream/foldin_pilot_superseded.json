@@ -1,0 +1,7 @@
+{
+  "superseded_prefix": "foldin_pilot",
+  "reason": "v1 classifier excluded some legitimate music documentaries through topic-only evidence; archived pilot remains unmodified, rerun v2 with identical predeclared selection rule",
+  "replacement_prefix": "foldin_pilot_v2",
+  "old_mask_count": 13535,
+  "new_mask_count": 13546
+}

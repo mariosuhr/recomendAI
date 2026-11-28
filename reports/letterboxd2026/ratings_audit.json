@@ -1,0 +1,41 @@
+{
+  "source_revision": "e4f689e73dbf6fc51cbe21672a1806f676376900",
+  "ratings": 141455748,
+  "users": 263100,
+  "films": 157381,
+  "rating_distribution": {
+    "0.5": 1624994,
+    "1.0": 3129854,
+    "1.5": 3557632,
+    "2.0": 8893726,
+    "2.5": 11437225,
+    "3.0": 24876763,
+    "3.5": 26520539,
+    "4.0": 32432733,
+    "4.5": 14325498,
+    "5.0": 14656784
+  },
+  "integrity": {
+    "all_rows_scanned": true,
+    "no_nulls": true,
+    "rating_scale_valid": true,
+    "sorted_unique_user_film_pairs": true,
+    "all_films_match_catalog": true,
+    "metadata_counts_match": true,
+    "minimum_user_ratings": 60,
+    "minimum_movie_ratings": 20
+  },
+  "selected_policy": {
+    "min_year": 1965,
+    "min_ratings": 20,
+    "collaborative_movies": 133231,
+    "collaborative_ratings": 131314023,
+    "unknown_year_catalog_only": 52,
+    "rare_movies_unavailable_in_source": true
+  },
+  "limitations": [
+    "No rating timestamps in the published table.",
+    "Human identity and profession cannot be verified from pseudonymous IDs and ratings.",
+    "No model has been fitted or evaluated by this audit."
+  ]
+}

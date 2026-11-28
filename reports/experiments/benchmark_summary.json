@@ -1,0 +1,218 @@
+{
+  "status": "stopped_before_full_training",
+  "reason": "Exact item-item exceeds the agreed budget; plan revision required",
+  "measured_benchmarks": {
+    "gpu_probe": {
+      "torch": "2.15.0+rocm10.2.0",
+      "hip": "7.17.26434",
+      "available": true,
+      "device": "AMD Radeon RX 7600",
+      "functional": true,
+      "supervisor_seconds": 3.046981495000182,
+      "supervisor_peak_rss_bytes": 1114562560
+    },
+    "popularity": {
+      "kind": "popularity",
+      "train_rows": 105340933,
+      "users": 210480,
+      "items": 133231,
+      "training_estimate_s": 0.7823764740001025,
+      "evaluation_estimate_s": 54.634331196986494,
+      "evaluation_sample": {
+        "model": "popularity",
+        "split": 1,
+        "users_with_context": 500,
+        "users_with_relevant_queries": 500,
+        "excluded_no_relevant_queries": 0,
+        "ndcg10": 0.0016216381022751548,
+        "recall10": 0.00036249614554424914,
+        "ndcg95ci": [
+          0.00036681961049680036,
+          0.0033406845363852422
+        ],
+        "recall95ci": [
+          6.447182943482666e-05,
+          0.0007405757455618693
+        ],
+        "catalog_coverage": 9.757488872709804e-05,
+        "genre_diversity": 0.44805185185185176,
+        "rmse": 0.79010120415443,
+        "prediction_coverage": 1.0,
+        "mean_user_latency_s": 0.0009965882500082444,
+        "seconds": 0.6921871429999555,
+        "excluded_insufficient_history": 2,
+        "strata": {
+          "context_5_49": {
+            "users": 5,
+            "ndcg10": 0.0,
+            "recall10": 0.0
+          },
+          "context_50_199": {
+            "users": 226,
+            "ndcg10": 0.0004869286865001774,
+            "recall10": 0.00022123893805309737
+          },
+          "context_200_plus": {
+            "users": 269,
+            "ndcg10": 0.002605104713712035,
+            "recall10": 0.00048791105119748917
+          },
+          "rare_recall10": 0.0,
+          "supported_recall10": 0.00036253251579338537,
+          "release_2024_plus_recall10": 0.0019081458086590342
+        }
+      },
+      "peak_rss_bytes": 3896791040,
+      "seconds": 3.1011715210001967,
+      "supervisor_seconds": 7.614363714000319,
+      "supervisor_peak_rss_bytes": 3054166016
+    },
+    "item": {
+      "kind": "item",
+      "train_rows": 105340933,
+      "users": 210480,
+      "items": 133231,
+      "evaluation_estimate_s": 38592.05149177396,
+      "evaluation_timing_method": "Replicated stratified sample graph; timing only, no quality claim; x2 margin",
+      "blocks": [
+        {
+          "items": 8,
+          "seconds": 3.905547972000022,
+          "stratum_items": 39654
+        },
+        {
+          "items": 8,
+          "seconds": 3.9817980950001584,
+          "stratum_items": 39654
+        },
+        {
+          "items": 8,
+          "seconds": 6.462092283999937,
+          "stratum_items": 39653
+        }
+      ],
+      "training_estimate_s": 106688.65617717648,
+      "uncertainty": "stratified block extrapolation x1.5; not a training result",
+      "peak_rss_bytes": 7591272448,
+      "seconds": 390.8963478300002,
+      "supervisor_seconds": 395.8357905560001,
+      "supervisor_peak_rss_bytes": 7298101248
+    },
+    "cpu": {
+      "kind": "cpu",
+      "train_rows": 105340933,
+      "users": 210480,
+      "items": 133231,
+      "profiles": [
+        {
+          "factors": 64,
+          "ratings_per_second": 513518.89423663367,
+          "batch": 65536,
+          "training_estimate_s": 6154.063707232827,
+          "evaluation_estimate_s": 693.9255480228719,
+          "peak_vram_bytes": 0,
+          "evaluation_purpose": "Timing only; partial benchmark training, no model quality claim"
+        },
+        {
+          "factors": 128,
+          "ratings_per_second": 257755.0165337422,
+          "batch": 65536,
+          "training_estimate_s": 12260.58771813002,
+          "evaluation_estimate_s": 1360.3949977428717,
+          "peak_vram_bytes": 0,
+          "evaluation_purpose": "Timing only; partial benchmark training, no model quality claim"
+        }
+      ],
+      "training_estimate_s": 12260.58771813002,
+      "evaluation_estimate_s": 1360.3949977428717,
+      "peak_vram_bytes": 0,
+      "peak_rss_bytes": 4886876160,
+      "seconds": 94.82319983100024,
+      "supervisor_seconds": 99.94502932700016,
+      "supervisor_peak_rss_bytes": 4888485888
+    },
+    "cuda": {
+      "kind": "cuda",
+      "train_rows": 105340933,
+      "users": 210480,
+      "items": 133231,
+      "profiles": [
+        {
+          "factors": 64,
+          "ratings_per_second": 5374246.975096275,
+          "batch": 65536,
+          "training_estimate_s": 588.0317753620519,
+          "evaluation_estimate_s": 685.8168060492308,
+          "peak_vram_bytes": 486227968,
+          "evaluation_purpose": "Timing only; partial benchmark training, no model quality claim"
+        },
+        {
+          "factors": 128,
+          "ratings_per_second": 2830318.386286025,
+          "batch": 65536,
+          "training_estimate_s": 1116.5627179304327,
+          "evaluation_estimate_s": 1368.5548605464746,
+          "peak_vram_bytes": 961474560,
+          "evaluation_purpose": "Timing only; partial benchmark training, no model quality claim"
+        }
+      ],
+      "training_estimate_s": 1116.5627179304327,
+      "evaluation_estimate_s": 1368.5548605464746,
+      "peak_vram_bytes": 961474560,
+      "peak_rss_bytes": 5291937792,
+      "seconds": 94.09826749100012,
+      "supervisor_seconds": 99.1524613900001,
+      "supervisor_peak_rss_bytes": 4813209600
+    }
+  },
+  "budget_decision": {
+    "allowed": false,
+    "device": "cuda",
+    "conservative_stage_seconds": {
+      "popularity": 110.05103886797309,
+      "item": 183872.7591607244,
+      "factorization": 5934.333572503389
+    },
+    "conservative_total_seconds": 285458.63464481663,
+    "reasons": [
+      "item exceeds 4h",
+      "Comparison exceeds 12h conservative estimate"
+    ],
+    "revision_options": [
+      "Use 64 factors and early stopping, retaining the fixed test cohort.",
+      "Benchmark an approximate-neighbor alternative if exact item-item exceeds budget.",
+      "Evaluate a smaller training-user cohort only after an explicit revised plan."
+    ]
+  },
+  "data_split": {
+    "seed": 42,
+    "split_unit": "user",
+    "users": 263100,
+    "split_counts": [
+      210480,
+      26310,
+      26310
+    ],
+    "catalog": 133231,
+    "ratings": 131314023,
+    "min_year": 1965,
+    "min_train_support": 20,
+    "source": {
+      "repository": "titouann/letterboxd-140M-movies-ratings-2026",
+      "revision": "e4f689e73dbf6fc51cbe21672a1806f676376900",
+      "files": {
+        "films.parquet": {
+          "sha256": "66d3e5530fc0be699131e7ea6e28d3d040bfecce28d5deb22f0f8f44a3350a76",
+          "bytes": 50733640
+        },
+        "ratings.parquet": {
+          "sha256": "2b06c91137f27082ada630a59a97b94fcb821a2aefd334598d530b2921f3ee79",
+          "bytes": 828386511
+        }
+      }
+    },
+    "review_catalog_movies": 52
+  },
+  "test_partition_consumed": false,
+  "api_model_changed": false
+}

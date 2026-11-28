@@ -1,0 +1,90 @@
+{
+  "source": "https://huggingface.co/datasets/titouann/letterboxd-140M-movies-ratings-2026",
+  "metadata_sha256": "66d3e5530fc0be699131e7ea6e28d3d040bfecce28d5deb22f0f8f44a3350a76",
+  "metadata_movies": 157381,
+  "declared_rating_rows_sum_from_metadata": 141455748,
+  "duplicate_slugs": 0,
+  "missing_tmdb_ids": 0,
+  "minimum_rating_count": 20,
+  "movies_1965_or_later": 133231,
+  "rating_count_sum_1965_or_later": 131314023,
+  "movies_with_missing_year": 52,
+  "movies_2024_or_later": 13093,
+  "rating_count_sum_2024_or_later": 17824787,
+  "examples": {
+    "Dune 2": [
+      {
+        "film_slug": "dune-part-two",
+        "title": "Dune: Part Two (2024)",
+        "year": 2024.0,
+        "tmdb_id": 693134,
+        "num_ratings": 118303
+      }
+    ],
+    "Se7en": [
+      {
+        "film_slug": "se7en",
+        "title": "Se7en (1995)",
+        "year": 1995.0,
+        "tmdb_id": 807,
+        "num_ratings": 87414
+      }
+    ],
+    "Perfect Blue": [
+      {
+        "film_slug": "perfect-blue",
+        "title": "Perfect Blue (1997)",
+        "year": 1997.0,
+        "tmdb_id": 10494,
+        "num_ratings": 65135
+      },
+      {
+        "film_slug": "perfect-blue-yume-nara-samete",
+        "title": "Perfect Blue: Yume Nara Samete (2002)",
+        "year": 2002.0,
+        "tmdb_id": 86976,
+        "num_ratings": 67
+      }
+    ],
+    "La Haine": [
+      {
+        "film_slug": "la-haine",
+        "title": "La Haine (1995)",
+        "year": 1995.0,
+        "tmdb_id": 406,
+        "num_ratings": 51566
+      },
+      {
+        "film_slug": "ten-years-of-la-haine",
+        "title": "Ten Years of La Haine (2006)",
+        "year": 2006.0,
+        "tmdb_id": 383389,
+        "num_ratings": 56
+      }
+    ],
+    "Aftersun": [
+      {
+        "film_slug": "aftersun",
+        "title": "Aftersun (2022)",
+        "year": 2022.0,
+        "tmdb_id": 965150,
+        "num_ratings": 93336
+      },
+      {
+        "film_slug": "aftersun-2006",
+        "title": "Aftersun (2006)",
+        "year": 2006.0,
+        "tmdb_id": 1098585,
+        "num_ratings": 28
+      },
+      {
+        "film_slug": "aftersun-2022",
+        "title": "Aftersun (2022)",
+        "year": 2022.0,
+        "tmdb_id": 969829,
+        "num_ratings": 24
+      }
+    ]
+  },
+  "validation_scope": "Metadata only. Counts refer to num_ratings in metadata; the ratings table has not been downloaded or independently validated."
+}

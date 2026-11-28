@@ -1,0 +1,25 @@
+{
+  "output": "artifacts/letterboxd-factorization-mainstream-v3",
+  "model_version": "letterboxd-2026-mf64-64089fce-v1-mainstream-r1-v3",
+  "fold_in_reg": 1.0,
+  "weights_sha256": "1ec7360a5473a7339e9c053b599b6cad36d54b5ba0faa0bbc9c11da9c8435b37",
+  "catalog_sha256": "bc48c1b1b7f217bfd94c3f6685ff6c2f7000b17f99f46219637aa29a57799da4",
+  "profile": "mainstream",
+  "min_runtime_minutes": 60,
+  "min_letterboxd_ratings": 10000,
+  "exclude_concerts": true,
+  "exclude_extras": true,
+  "candidate_total": 133231,
+  "candidate_eligible": 13539,
+  "candidate_excluded": 119692,
+  "excluded_by_reason": {
+    "runtime_below_minimum": 28057,
+    "runtime_missing": 5091,
+    "ratings_below_minimum": 85504,
+    "ratings_missing": 33504,
+    "concert": 343,
+    "extra": 3
+  },
+  "concert_status_unknown": 132885,
+  "reason_counts_overlap": true
+}

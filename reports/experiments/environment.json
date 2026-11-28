@@ -1,0 +1,13 @@
+{
+  "python": "3.12.3",
+  "platform": "Linux-6.17.0-35-generic-x86_64-with-glibc2.39",
+  "packages": {
+    "numpy": "1.26.4",
+    "scipy": "1.17.1",
+    "pyarrow": "23.0.1",
+    "pandas": "2.2.3",
+    "torch": "2.15.0+rocm10.2.0",
+    "psutil": "7.2.2",
+    "threadpoolctl": "3.8.0"
+  }
+}
