@@ -87,7 +87,7 @@ A documentação interativa da API fica em **http://127.0.0.1:8000/docs**. A pre
 
 ## Como funciona o modelo de ML
 
-O recomendador usa **fatoração de matrizes com 64 fatores latentes**, uma técnica de filtragem colaborativa. Ele aprende padrões nas notas dadas por diferentes usuários, sem depender de gêneros ou sinopses para calcular a afinidade.
+O recomendador usa **[fatoração de matrizes](https://developers.google.com/machine-learning/recommendation/collaborative/matrix?hl=pt-br) com 64 fatores latentes**, uma técnica de filtragem colaborativa. Ele aprende padrões nas notas dadas por diferentes usuários, sem depender de gêneros ou sinopses para calcular a afinidade.
 
 Cada filme recebe uma representação numérica compacta. Quando um novo histórico chega, o sistema calcula um perfil para aquele usuário com base nas notas reconhecidas, combina esse perfil com os fatores dos filmes e ordena os candidatos pela pontuação prevista. A previsão considera a média geral, tendências de avaliação do usuário e do filme e a afinidade entre seus fatores.
 
