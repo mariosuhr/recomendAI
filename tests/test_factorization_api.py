@@ -1,15 +1,15 @@
 import hashlib
 import json
-import pickle
+from recomendai.ml.serialization import load_trained_model
 from pathlib import Path
 import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 from threadpoolctl import threadpool_limits
 from recomendai.api import create_app
-from recomendai.catalog import Film
+from recomendai.recommendation.catalog import Film
 from recomendai.errors import AppError
-from recomendai.factorization_model import FactorizationModel,load_model,catalog_digest
+from recomendai.recommendation.factorization import FactorizationModel,load_model,catalog_digest
 
 
 @pytest.fixture
@@ -115,9 +115,9 @@ def test_exported_model_matches_evaluated_foldin_and_ranking():
     path=Path('artifacts/letterboxd-factorization');source=Path('experiments/letterboxd-v2-item20/final/factorization/model.pkl')
     if not path.exists() or not source.exists():pytest.skip('Requires selected local experimental artifact')
     pytest.importorskip('scipy')
-    from recomendai.ml_eval import top10
+    from recomendai.ml.evaluation import top10
     deployed=FactorizationModel(path)
-    with source.open('rb') as f:evaluated=pickle.load(f)
+    with source.open('rb') as f:evaluated=load_trained_model(f)
     ids=np.array([deployed.positions[s] for s in ['inception','whiplash-2014','parasite-2019','interstellar']])
     values=np.array([4.5,5.,4.5,4.],dtype='float32')
     rare=np.flatnonzero(~deployed.eligible)[:1]
@@ -132,7 +132,7 @@ def test_exported_model_matches_evaluated_foldin_and_ranking():
 
 
 def test_unicode_titles_do_not_collapse_into_false_matches():
-    from recomendai.catalog import Catalog,normalize
+    from recomendai.recommendation.catalog import Catalog,normalize
     cat=Catalog([{'id':'monster-2023','title':'怪物','year':2023}],letterboxd_slugs=True)
     assert cat.match(Film('unknown','怪物',2023,4))==('monster-2023',None)
     assert cat.match(Film('unknown','犬',2023,4))==(None,'not_found')

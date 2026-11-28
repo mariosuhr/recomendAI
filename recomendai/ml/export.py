@@ -2,11 +2,12 @@
 import argparse
 import hashlib
 import json
-import pickle
+from io import BytesIO
+from .serialization import load_trained_model
 from pathlib import Path
 import tempfile
 import numpy as np
-from .factorization_model import FactorizationModel,catalog_digest
+from recomendai.recommendation.factorization import FactorizationModel,catalog_digest
 
 
 DEFAULT_EXPORT_DIR = 'artifacts/letterboxd-factorization'
@@ -23,7 +24,7 @@ def export_factorization(root,output):
     if recovery.exists() and json.loads(recovery.read_text())['model_sha256']['factorization']!=source_sha:
         raise ValueError('Selected model checksum mismatch')
     # Only the trusted local training artifact is unpickled, never an API input.
-    model=pickle.loads(raw)
+    model=load_trained_model(BytesIO(raw))
     if model.name!='factorization' or model.net is not None:raise ValueError('Expected a completed inference model')
     reference=root/'data_reference.json'
     data=Path(json.loads(reference.read_text())['path']) if reference.exists() else root/'data'

@@ -6,8 +6,8 @@ import numpy as np
 import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
-from recomendai.prepare import prepare
-from recomendai.model import Model
+from recomendai.ml.prepare import prepare
+from recomendai.recommendation.legacy import Model
 from recomendai.api import create_app
 
 DATASET = os.getenv('MOVIELENS_ZIP')

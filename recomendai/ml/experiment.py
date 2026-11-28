@@ -3,10 +3,11 @@ import argparse,itertools,json,os,pickle,subprocess,sys,time
 from pathlib import Path
 import numpy as np
 from scipy import sparse
+from .serialization import load_trained_model
 from threadpoolctl import threadpool_limits
-from .ml_data import Data,prepare,dump
-from .ml_models import Popularity,Neighbors,Factorization
-from .ml_eval import evaluate,top10
+from recomendai.ml.data import Data,prepare,dump
+from recomendai.ml.models import Popularity,Neighbors,Factorization
+from recomendai.ml.evaluation import evaluate,top10
 
 ROOT=Path('experiments/letterboxd-v1')
 
@@ -123,7 +124,7 @@ def supervised(arguments,report,seconds=14400):
     report=Path(report);report.parent.mkdir(parents=True,exist_ok=True)
     started=time.monotonic();peak=0;reason=None
     with open(str(report)+'.log','w') as log:
-        p=subprocess.Popen([sys.executable,'-m','recomendai.experiment','worker',*arguments,'--report',str(report)],stdout=log,stderr=log,start_new_session=True)
+        p=subprocess.Popen([sys.executable,'-m','recomendai.ml.experiment','worker',*arguments,'--report',str(report)],stdout=log,stderr=log,start_new_session=True)
         try:
             while p.poll() is None:
                 try:
@@ -222,11 +223,11 @@ def run(root,data_path=None,item_fraction=1.):
     dump(reports/'complete.json',{'winner':winner,'seconds':time.monotonic()-start})
 
 def csv_demo(root,ratings,watched=None):
-    from .import_csv import import_history
-    from .catalog import normalize
+    from recomendai.importers.csv import import_history
+    from recomendai.recommendation.catalog import normalize
     root=Path(root);selection=json.loads((root/'reports/selection.json').read_text())
     name={'item_item':'item'}.get(selection['winner'],selection['winner'])
-    with open(root/'final'/name/'model.pkl','rb') as f:model=pickle.load(f)
+    with open(root/'final'/name/'model.pkl','rb') as f:model=load_trained_model(f)
     reference=root/'data_reference.json'
     data=Data(json.loads(reference.read_text())['path'] if reference.exists() else root/'data');films=import_history(Path(ratings).read_bytes(),Path(watched).read_bytes() if watched else None)
     index={}
@@ -257,7 +258,7 @@ def main():
                 if args.action=='bench':value=benchmark(args.kind,data,args.report,args.item_fraction)
                 elif args.action=='train':value=train_one(data,args.kind,json.loads(args.params),args.device,args.folder,args.pilot,args.item_fraction)
                 else:
-                    with open(Path(args.folder)/'model.pkl','rb') as f:model=pickle.load(f)
+                    with open(Path(args.folder)/'model.pkl','rb') as f:model=load_trained_model(f)
                     value,records=evaluate(model,data,split=2)
                     dump(Path(args.report).with_suffix('.users.json'),records)
             dump(args.report,value)

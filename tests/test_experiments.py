@@ -3,9 +3,9 @@ import numpy as np
 import pytest
 pytest.importorskip('pyarrow');pytest.importorskip('scipy');pytest.importorskip('threadpoolctl')
 from scipy import sparse
-from recomendai.ml_data import partition,Data
-from recomendai.ml_models import Popularity,Neighbors
-from recomendai.ml_eval import top10,evaluate
+from recomendai.ml.data import partition,Data
+from recomendai.ml.models import Popularity,Neighbors
+from recomendai.ml.evaluation import top10,evaluate
 
 
 def test_user_partitions_are_exact_and_repeatable():
@@ -20,7 +20,7 @@ def test_top10_excludes_context_and_has_stable_ties():
 
 
 def test_neighbors_match_reference_formula():
-    from recomendai.cf import ItemItemCF
+    from recomendai.ml.item_item import ItemItemCF
     import pandas as pd
     rng=np.random.default_rng(42)
     ratings=rng.integers(1,6,size=(40,10)).astype('float32')
@@ -49,7 +49,7 @@ def test_rare_movies_share_fallback():
 
 def test_foldin_and_checkpoint(tmp_path):
     torch=pytest.importorskip('torch')
-    from recomendai.ml_models import Factorization
+    from recomendai.ml.models import Factorization
     torch.set_num_threads(2)
     R=sparse.csr_matrix(np.ones((30,4),dtype='float32')*4)
     model=Factorization(R,factors=4)
@@ -63,7 +63,7 @@ def test_foldin_and_checkpoint(tmp_path):
 
 
 def test_gate_blocks_incomplete_or_excessive_benchmark():
-    from recomendai.experiment import gate
+    from recomendai.ml.experiment import gate
     row={'training_estimate_s':15000,'evaluation_estimate_s':10}
     result=gate({'popularity':row,'item':row,'cpu':row,'cuda':{'failed':True}})
     assert not result['allowed'] and any('4h' in x for x in result['reasons'])
@@ -98,7 +98,7 @@ def test_metrics_with_known_ranking():
 
 def test_training_checkpoint_resumes_best_state(tmp_path):
     pytest.importorskip('torch')
-    from recomendai.ml_models import Factorization
+    from recomendai.ml.models import Factorization
     R=sparse.csr_matrix(np.ones((30,4),dtype='float32')*4)
     checkpoint=str(tmp_path/'state.pt')
     first=Factorization(R,factors=4).fit(R,lambda m:1.,checkpoint,epochs=1,batch=64)
@@ -109,13 +109,13 @@ def test_training_checkpoint_resumes_best_state(tmp_path):
 
 def test_supervisor_enforces_wall_timeout(tmp_path):
     pytest.importorskip('psutil')
-    from recomendai.experiment import supervised
+    from recomendai.ml.experiment import supervised
     result=supervised(['--action','bench','--kind','gpu_probe'],tmp_path/'timeout.json',seconds=.01)
     assert result['failed'] and result['reason']=='Wall-time budget exceeded'
 
 
 def test_gate_accepts_a_complete_small_budget():
-    from recomendai.experiment import gate
+    from recomendai.ml.experiment import gate
     row={'training_estimate_s':10,'evaluation_estimate_s':10,'seconds':1}
     result=gate({'popularity':row,'item':row,'cpu':row,'cuda':{'failed':True}})
     assert result['allowed'] and result['device']=='cpu'
@@ -169,7 +169,7 @@ def test_vectorized_neighbor_scoring_matches_strongest_fifty_rule():
 
 
 def test_frozen_selection_prevents_restart_of_training(tmp_path,monkeypatch):
-    from recomendai import experiment
+    from recomendai.ml import experiment
     reports=tmp_path/'reports';reports.mkdir();(reports/'selection.json').write_text('{}')
     def forbidden(*args,**kwargs):raise AssertionError('Frozen experiment must not prepare or train again')
     monkeypatch.setattr(experiment,'prepare',forbidden)

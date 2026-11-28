@@ -8,7 +8,7 @@ import urllib.request
 import zipfile
 import numpy as np
 import pandas as pd
-from .cf import ItemItemCF
+from recomendai.ml.item_item import ItemItemCF
 
 SHA256 = "50d2a982c66986937beb9ffb3aa76efe955bf3d5c6b761f4e3a7cd717c6a3229"
 URL = "https://files.grouplens.org/datasets/movielens/ml-100k.zip"

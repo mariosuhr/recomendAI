@@ -1,8 +1,8 @@
 import json
 from pathlib import Path
 import numpy as np
-from .catalog import Catalog
-from .errors import AppError
+from recomendai.recommendation.catalog import Catalog
+from recomendai.errors import AppError
 
 class Model:
     def __init__(self, path):

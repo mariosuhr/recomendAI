@@ -10,8 +10,8 @@ from pathlib import Path
 import re
 import shutil
 import tempfile
-from .candidate_policy import CandidatePolicy, valid_number
-from .factorization_model import catalog_digest
+from recomendai.recommendation.candidate_policy import CandidatePolicy, valid_number
+from recomendai.recommendation.factorization import catalog_digest
 
 DEFAULT_SOURCE = "artifacts/letterboxd-factorization"
 DEFAULT_CATALOG = "experiments/letterboxd-v1/data/catalog.parquet"

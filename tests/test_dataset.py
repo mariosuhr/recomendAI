@@ -6,7 +6,7 @@ import pytest
 pytest.importorskip('pyarrow')
 pytest.importorskip('scipy')
 from scipy import sparse
-from recomendai.dataset import prepare_dataset
+from recomendai.ml.dataset import prepare_dataset
 
 @pytest.fixture
 def dataset(tmp_path):

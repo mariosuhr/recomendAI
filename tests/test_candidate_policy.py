@@ -3,9 +3,9 @@ import json
 from pathlib import Path
 import numpy as np
 import pytest
-from recomendai.candidate_policy import CandidatePolicy, candidate_mask
-from recomendai.enrich_catalog import candidate_movie_attributes, classify_content, enrich_bundle
-from recomendai.factorization_model import catalog_digest
+from recomendai.recommendation.candidate_policy import CandidatePolicy, candidate_mask
+from recomendai.ml.enrich_catalog import candidate_movie_attributes, classify_content, enrich_bundle
+from recomendai.recommendation.factorization import catalog_digest
 
 
 def movie(**updates):
@@ -106,7 +106,7 @@ def test_bundle_freezes_weights_and_preserves_original(tmp_path, monkeypatch):
     (source / "metadata.json").write_text(raw_meta)
     catalog = tmp_path / "catalog.parquet"
     catalog.write_bytes(b"test catalog snapshot")
-    monkeypatch.setattr("recomendai.enrich_catalog.read_catalog", lambda path: [
+    monkeypatch.setattr("recomendai.ml.enrich_catalog.read_catalog", lambda path: [
         {"film_slug": "a", "runtime_minutes": 120, "letterboxd_rating_count": 30000}])
     out = tmp_path / "new"
     report = enrich_bundle(source, catalog, out)

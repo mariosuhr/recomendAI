@@ -2,6 +2,8 @@
 
 Registro preservado da documentação anterior. Contém etapas históricas e comandos de experimentos; afirmações sobre o modelo ativo podem corresponder ao momento de cada etapa. Para uso atual, consulte o [README](../README.md). Execute comandos de preparação apenas em ambientes e diretórios adequados, preservando os artefatos existentes.
 
+Após a reorganização por responsabilidade, os comandos diretos de módulos mudaram. Consulte o [mapa da estrutura atual](estrutura.md); os comandos abaixo foram preservados como histórico.
+
 ---
 
 # RecomendAI — Angular e API de recomendações

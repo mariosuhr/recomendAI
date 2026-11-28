@@ -1,6 +1,6 @@
 import time
 import numpy as np
-from .ml_data import dump
+from recomendai.ml.data import dump
 
 def top10(scores,context):
     scores=np.asarray(scores).copy();scores[context]=-np.inf

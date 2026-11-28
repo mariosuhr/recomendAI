@@ -5,8 +5,8 @@ import json
 import time
 from pathlib import Path
 import psutil
-from recomendai.experiment import supervised
-from recomendai.ml_data import dump
+from recomendai.ml.experiment import supervised
+from recomendai.ml.data import dump
 
 
 def resume(root,adopt_pid=None):
@@ -24,7 +24,7 @@ def resume(root,adopt_pid=None):
     recovery={'selection_sha256':signature,'model_sha256':models,'adopted_worker':None,'skipped_tests':[],'new_tests':[]}
     if adopt_pid:
         proc=psutil.Process(adopt_pid);cmd=proc.cmdline()
-        if 'recomendai.experiment' not in cmd or '--action' not in cmd or cmd[cmd.index('--action')+1]!='test':raise ValueError('PID is not a test worker')
+        if 'recomendai.ml.experiment' not in cmd or '--action' not in cmd or cmd[cmd.index('--action')+1]!='test':raise ValueError('PID is not a test worker')
         raw=Path(cmd[cmd.index('--report')+1]);target=raw if raw.is_absolute() else Path(proc.cwd())/raw
         if target.resolve().parent!=reports or target.name not in {f'test_{k}.json' for k in kinds}:raise ValueError('Worker report is outside the frozen experiment')
         initial_elapsed=time.time()-proc.create_time();adopted=time.monotonic();peak=0
@@ -53,7 +53,7 @@ def resume(root,adopt_pid=None):
         for proc in psutil.process_iter(['cmdline','cwd']):
             try:
                 cmd=proc.info['cmdline'] or []
-                if 'recomendai.experiment' not in cmd or '--report' not in cmd:continue
+                if 'recomendai.ml.experiment' not in cmd or '--report' not in cmd:continue
                 raw=Path(cmd[cmd.index('--report')+1]);target=raw if raw.is_absolute() else Path(proc.info['cwd'])/raw
                 if target.resolve()==report:raise RuntimeError('Test worker still active; adopt its PID')
             except (psutil.Error,TypeError):pass

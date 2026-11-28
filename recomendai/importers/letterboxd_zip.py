@@ -3,8 +3,8 @@
 from io import BytesIO
 from pathlib import PurePosixPath
 from zipfile import ZipFile, BadZipFile
-from .errors import AppError
-from .import_csv import MAX_FILE_BYTES
+from recomendai.errors import AppError
+from recomendai.importers.csv import MAX_FILE_BYTES
 
 MAX_ZIP_BYTES = 50 * 1024 * 1024
 MAX_ZIP_ENTRIES = 10_000

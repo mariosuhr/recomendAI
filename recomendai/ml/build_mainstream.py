@@ -4,9 +4,9 @@ import json
 from pathlib import Path
 import tempfile
 import numpy as np
-from .candidate_policy import CandidatePolicy
-from .enrich_catalog import enrich_bundle, file_sha256
-from .factorization_model import FactorizationModel, catalog_digest
+from recomendai.recommendation.candidate_policy import CandidatePolicy
+from recomendai.ml.enrich_catalog import enrich_bundle, file_sha256
+from recomendai.recommendation.factorization import FactorizationModel, catalog_digest
 
 
 def require(condition, message):
@@ -58,7 +58,7 @@ def build_mainstream(source='artifacts/letterboxd-factorization',
     require(cc['training_lambda']==pc['training_lambda'], 'Training baseline mismatch')
     weights_sha=file_sha256(source/'model.npz')
     mask_sha=file_sha256(mask)
-    project=Path(__file__).resolve().parents[1]
+    project=Path(__file__).resolve().parents[2]
     # Historical pilot bytes are bound above. Only current confirmation must
     # match the revised classifier/mask/evaluator; selection protocol stays fixed.
     for config in (pc,cc):
@@ -70,7 +70,7 @@ def build_mainstream(source='artifacts/letterboxd-factorization',
         require(base['catalog_sha256']==provenance['input_artifact_catalog_sha256'], 'Source catalog checksum mismatch')
         require(file_sha256(catalog)==provenance['catalog_parquet_sha256'], 'Catalog snapshot checksum mismatch')
         require(provenance['overrides'] is None and provenance['mask_recomputed_equal'], 'Unsupported candidate provenance')
-        for filename,key in (('recomendai/enrich_catalog.py','enrichment_code_sha256'),('recomendai/candidate_policy.py','candidate_policy_code_sha256')):
+        for filename,key in (('recomendai/ml/enrich_catalog.py','enrichment_code_sha256'),('recomendai/recommendation/candidate_policy.py','candidate_policy_code_sha256')):
             require(file_sha256(project/filename)==provenance[key], 'Candidate code checksum mismatch')
         require(file_sha256(project/'scripts/evaluate_foldin.py')==config['evaluator_code_sha256'], 'Evaluator checksum mismatch')
     output.parent.mkdir(parents=True,exist_ok=True)

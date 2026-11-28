@@ -7,9 +7,9 @@ import pytest
 from fastapi.testclient import TestClient
 
 from recomendai.api import create_app
-from recomendai.catalog import Film
-from recomendai.factorization_model import FactorizationModel, catalog_digest
-from recomendai.model import Model
+from recomendai.recommendation.catalog import Film
+from recomendai.recommendation.factorization import FactorizationModel, catalog_digest
+from recomendai.recommendation.legacy import Model
 
 
 @pytest.fixture
@@ -152,7 +152,7 @@ def test_prediction_clipping_counts_only_unseen_eligible_candidates(enriched,mon
 
 
 def test_export_cli_keeps_original_base_output(monkeypatch,capsys):
-    from recomendai import export_factorization
+    from recomendai.ml import export as export_factorization
     outputs=[]
     monkeypatch.setattr(export_factorization,'export_factorization',lambda root,output:outputs.append(output) or {})
     monkeypatch.setattr('sys.argv',['recomendai-export-factorization'])
@@ -165,8 +165,8 @@ def test_export_cli_keeps_original_base_output(monkeypatch,capsys):
 def packaging_study(enriched,tmp_path):
     import pyarrow as pa
     import pyarrow.parquet as pq
-    from recomendai.enrich_catalog import candidate_movie_attributes,file_sha256,CLASSIFIER_VERSION
-    from recomendai.candidate_policy import CandidatePolicy
+    from recomendai.ml.enrich_catalog import candidate_movie_attributes,file_sha256,CLASSIFIER_VERSION
+    from recomendai.recommendation.candidate_policy import CandidatePolicy
     meta=json.loads((enriched/'metadata.json').read_text())
     rows=[{'film_slug':m['id'],'title':m['title'],'runtime_minutes':m['runtime_minutes'],
            'letterboxd_rating_count':m['letterboxd_rating_count'],'genres':['Music'] if m['is_concert'] else [],'nanogenres':[]}
@@ -182,8 +182,8 @@ def packaging_study(enriched,tmp_path):
             'evaluator_code_sha256':file_sha256('scripts/evaluate_foldin.py'),
             'candidate_provenance':{'input_artifact_catalog_sha256':meta['catalog_sha256'],
                 'catalog_parquet_sha256':file_sha256(catalog),'overrides':None,'mask_recomputed_equal':True,
-                'enrichment_code_sha256':file_sha256('recomendai/enrich_catalog.py'),
-                'candidate_policy_code_sha256':file_sha256('recomendai/candidate_policy.py'),
+                'enrichment_code_sha256':file_sha256('recomendai/ml/enrich_catalog.py'),
+                'candidate_policy_code_sha256':file_sha256('recomendai/recommendation/candidate_policy.py'),
                 'enriched_catalog_sha256':catalog_digest(movies),'policy':diagnostics,'classifier_version':CLASSIFIER_VERSION}}
     paths=[]
     for name in ('pilot','confirmation'):
@@ -198,8 +198,8 @@ def packaging_study(enriched,tmp_path):
 
 
 def test_validated_packaging_succeeds_atomically_without_changing_source(packaging_study):
-    from recomendai.build_mainstream import build_mainstream
-    from recomendai.enrich_catalog import file_sha256
+    from recomendai.ml.build_mainstream import build_mainstream
+    from recomendai.ml.enrich_catalog import file_sha256
     args=packaging_study;before=file_sha256(args['source']/'metadata.json')
     result=build_mainstream(**args)
     fitted=FactorizationModel(args['output'])
@@ -213,8 +213,8 @@ def test_validated_packaging_succeeds_atomically_without_changing_source(packagi
 
 @pytest.mark.parametrize('corruption',['phase','split','prefix','fixed_lambda','guardrail','weights','code','sidecar','mask_values','confirmation_grid'])
 def test_validated_packaging_rejects_unverified_evidence(packaging_study,corruption):
-    from recomendai.build_mainstream import build_mainstream
-    from recomendai.enrich_catalog import file_sha256
+    from recomendai.ml.build_mainstream import build_mainstream
+    from recomendai.ml.enrich_catalog import file_sha256
     args=packaging_study;path=args['confirmation'];report=json.loads(path.read_text())
     if corruption=='phase':report['config']['phase']='selection'
     elif corruption=='split':report['config']['split']=2
@@ -237,7 +237,7 @@ def test_validated_packaging_rejects_unverified_evidence(packaging_study,corrupt
 
 
 def revision_study(args):
-    from recomendai.enrich_catalog import file_sha256
+    from recomendai.ml.enrich_catalog import file_sha256
     path=args['confirmation'];report=json.loads(path.read_text())
     pilot=args['pilot'];pilot_config=pilot.with_name('pilot_config.json')
     # The selection is historical; its policy, evaluator and mask may differ.
@@ -255,7 +255,7 @@ def revision_study(args):
 
 
 def test_policy_revision_binds_historical_selection_and_current_confirmation(packaging_study):
-    from recomendai.build_mainstream import build_mainstream
+    from recomendai.ml.build_mainstream import build_mainstream
     args=revision_study(packaging_study)
     with pytest.raises(ValueError,match='Explicit policy revision'):
         build_mainstream(**args)
@@ -266,7 +266,7 @@ def test_policy_revision_binds_historical_selection_and_current_confirmation(pac
 
 @pytest.mark.parametrize('corruption', ['report_hash','config_hash','origin_path','origin_lambda','reason','current_code','current_evaluator','current_mask','seed','protocol','weights'])
 def test_policy_revision_rejects_tampering(packaging_study,corruption):
-    from recomendai.build_mainstream import build_mainstream
+    from recomendai.ml.build_mainstream import build_mainstream
     args=revision_study(packaging_study)
     path=args['confirmation'];report=json.loads(path.read_text());config=report['config'];origin=config['selection_origin']
     if corruption=='report_hash':origin['report']['sha256']='tampered'

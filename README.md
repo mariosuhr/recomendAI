@@ -44,7 +44,7 @@ São aceitos ZIPs de até 50 MiB e CSVs de até 10 MiB cada. A exclusão de assi
 
 Requisitos: **Python 3.12**, **Node.js 24.15+ na série 24**, npm e os artefatos do modelo.
 
-> Os pesos e datasets não estão versionados no Git. Nesta máquina, o bundle já está em `artifacts/letterboxd-factorization-mainstream-v3/`. Em outra instalação, disponibilize o bundle completo (`model.npz` e `metadata.json`) nesse caminho ou configure `MODEL_DIR`. Apenas clonar o código não disponibiliza um modelo treinado.
+> Os pesos e datasets não estão versionados no Git. Nesta máquina, o bundle já está em `artifacts/letterboxd-factorization-mainstream-v3/`. Em outra instalação, disponibilize o bundle completo (`model.npz` e `metadata.json`) nesse caminho ou configure `MODEL_DIR`. Apenas clonar o código não disponibiliza um modelo treinado. Após atualizar a estrutura de pacotes, reinstale com `.venv/bin/pip install -e .` para atualizar os comandos instalados.
 
 Na raiz do projeto, instale as dependências:
 
@@ -157,13 +157,17 @@ Para a suíte Python completa, use um ambiente com as dependências opcionais de
 | Pasta | Conteúdo |
 | --- | --- |
 | `frontend/` | Aplicação Angular e seus testes. |
-| `recomendai/` | API, importação de histórico, inferência e módulos dos experimentos de ML. |
+| `recomendai/api/` | Inicialização FastAPI, rotas HTTP e schemas de entrada/saída. |
+| `recomendai/importers/` | Leitura dos CSVs e do ZIP do Letterboxd. |
+| `recomendai/recommendation/` | Inferência, catálogo e filtros dos candidatos. |
+| `recomendai/integrations/` | Consulta e cache de metadados do TMDB. |
+| `recomendai/ml/` | Preparação dos dados, treinamento, avaliação e exportação dos modelos. |
 | `tests/` | Testes Python. |
 | [scripts/](scripts/README.md) | Comandos auxiliares de dados e avaliação. |
 | [reports/](reports/README.md) | Resultados e evidências das execuções. |
 | `docs/` | Documentação técnica e histórico de decisões. |
 
-Datasets (`.data/`), modelos (`artifacts/`), execuções (`experiments/`), ambientes e caches são locais e ficam fora do versionamento. Configurações específicas do Angular ficam em `frontend/`.
+Datasets (`.data/`), modelos (`artifacts/`), execuções (`experiments/`), ambientes e caches são locais e ficam fora do versionamento. Configurações específicas do Angular ficam em `frontend/`. O [mapa do backend](docs/estrutura.md) detalha as responsabilidades e os comandos de ML atuais.
 
 ## Créditos
 

@@ -184,7 +184,8 @@ def episode_window(episodes, skip, limit):
 
 
 def candidate_provenance(model, supplied_mask, catalog_path):
-    from recomendai import candidate_policy, enrich_catalog
+    from recomendai.recommendation import candidate_policy
+    from recomendai.ml import enrich_catalog
     movies = enrich_catalog.candidate_movie_attributes(model.metadata["movies"], enrich_catalog.read_catalog(catalog_path))
     policy = candidate_policy.CandidatePolicy()
     recomputed, diagnostics = policy.evaluate(movies)
@@ -242,8 +243,8 @@ def main():
     args = parser.parse_args()
     if not 0 < args.budget <= 600 or args.limit <= 0 or args.skip < 0:
         parser.error("pilot requires positive limit and budget <=600 seconds")
-    from recomendai.factorization_model import FactorizationModel
-    from recomendai.ml_data import Data, dump
+    from recomendai.recommendation.factorization import FactorizationModel
+    from recomendai.ml.data import Data, dump
     model = FactorizationModel(args.artifact)
     baseline = float(model.metadata["reg"])
     regs = [baseline] + [reg for reg in args.regs if reg != baseline]

@@ -3,8 +3,8 @@ import csv
 from decimal import Decimal, InvalidOperation
 import io
 import re
-from .catalog import Film
-from .errors import AppError
+from recomendai.recommendation.catalog import Film
+from recomendai.errors import AppError
 
 MAX_FILE_BYTES = 10 * 1024 * 1024
 MAX_ROWS = 100_000

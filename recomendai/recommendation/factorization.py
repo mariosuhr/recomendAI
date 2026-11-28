@@ -3,9 +3,9 @@ import hashlib
 import json
 from pathlib import Path
 import numpy as np
-from .catalog import Catalog
-from .errors import AppError
-from .candidate_policy import CandidatePolicy
+from recomendai.recommendation.catalog import Catalog
+from recomendai.errors import AppError
+from recomendai.recommendation.candidate_policy import CandidatePolicy
 
 DEFAULT_MODEL_DIR = 'artifacts/letterboxd-factorization-mainstream-v3'
 
@@ -113,5 +113,5 @@ class FactorizationModel:
 def load_model(path):
     metadata=json.loads((Path(path)/'metadata.json').read_text(encoding='utf8'))
     if metadata.get('format')==2:return FactorizationModel(path)
-    from .model import Model
+    from recomendai.recommendation.legacy import Model
     return Model(path)

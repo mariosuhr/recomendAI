@@ -3,10 +3,10 @@ import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 from recomendai.api import create_app
-from recomendai.catalog import Film, Catalog
+from recomendai.recommendation.catalog import Film, Catalog
 from recomendai.errors import AppError
-from recomendai.model import Model
-from recomendai.import_csv import read_csv, import_history, MAX_FILE_BYTES
+from recomendai.recommendation.legacy import Model
+from recomendai.importers.csv import read_csv, import_history, MAX_FILE_BYTES
 
 @pytest.fixture
 def model(tmp_path):
@@ -146,5 +146,5 @@ def test_api_reports_missing_metadata(model):
 
 
 def test_row_limit(monkeypatch):
-    monkeypatch.setattr('recomendai.import_csv.MAX_ROWS',1)
+    monkeypatch.setattr('recomendai.importers.csv.MAX_ROWS',1)
     with pytest.raises(AppError): read_csv(b'Name,Year,Rating\nA,1995,4\nB,1995,3\n',ratings=True)

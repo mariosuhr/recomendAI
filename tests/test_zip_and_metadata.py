@@ -3,12 +3,12 @@ import json
 from zipfile import ZipFile
 import httpx
 import pytest
-from recomendai.import_zip import read_export, MAX_FILE_BYTES
+from recomendai.importers.letterboxd_zip import read_export, MAX_FILE_BYTES
 from recomendai.errors import AppError
-from recomendai.movie_details import MovieDetails
+from recomendai.integrations.tmdb import MovieDetails
 from fastapi.testclient import TestClient
 from recomendai.api import create_app
-from recomendai.catalog import Catalog
+from recomendai.recommendation.catalog import Catalog
 
 RATINGS = b"Name,Year,Rating\nHistory,2000,4.5\n"
 WATCHED = b"Name,Year\nWatched,2000\n"
