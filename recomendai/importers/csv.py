@@ -3,7 +3,8 @@ import csv
 from decimal import Decimal, InvalidOperation
 import io
 import re
-from urllib.parse import urlsplit
+
+from recomendai.importers.letterboxd_url import film_slug
 from recomendai.recommendation.catalog import Film
 from recomendai.errors import AppError
 
@@ -67,28 +68,18 @@ def import_history(ratings_data: bytes, watched_data: bytes | None = None) -> li
     # wins; an unrated duplicate must never erase an existing rating.
     watched = read_csv(watched_data, ratings=False) if watched_data is not None else []
     rated = read_csv(ratings_data, ratings=True)
-    def canonical(film):
-        try:
-            uri = urlsplit(film.source_id)
-            match = re.fullmatch(r'/film/([a-zA-Z0-9-]+)/?', uri.path)
-            if (uri.scheme in {'http', 'https'} and uri.netloc in {'letterboxd.com', 'www.letterboxd.com'}
-                    and not uri.query and not uri.fragment and match):
-                return match[1]
-        except ValueError:
-            pass
-        return None
 
     def title_key(film):
         return (" ".join(film.title.casefold().split()), film.year)
 
     canonical_ids = {}
     for film in watched + rated:
-        slug = canonical(film)
+        slug = film_slug(film.source_id, canonical_only=True)
         if slug:
             canonical_ids.setdefault(title_key(film), set()).add(slug)
     merged = {}
     for film in watched + rated:
-        slug = canonical(film)
+        slug = film_slug(film.source_id, canonical_only=True)
         candidates = canonical_ids.get(title_key(film), set())
         if slug is None and len(candidates) == 1:
             slug = next(iter(candidates))

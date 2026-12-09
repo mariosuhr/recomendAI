@@ -40,12 +40,17 @@ def prepare(force=False):
         serving.mkdir()
         for name in ("__init__.py", "errors.py"):
             shutil.copyfile(ROOT / "recomendai" / name, serving / name)
-        for package in ("api", "importers", "integrations", "recommendation"):
+        for package in ("api", "integrations", "recommendation"):
             shutil.copytree(
                 ROOT / "recomendai" / package,
                 serving / package,
                 ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
             )
+        # Package the API's importers even when the workspace has local research modules.
+        importers = serving / "importers"
+        importers.mkdir()
+        for name in ("__init__.py", "csv.py", "letterboxd_url.py", "letterboxd_zip.py"):
+            shutil.copyfile(ROOT / "recomendai" / "importers" / name, importers / name)
         shutil.copyfile(ROOT / "deployment/vercel_app.py", stage / "app.py")
         assets = stage / "model"
         assets.mkdir()
@@ -67,10 +72,12 @@ def prepare(force=False):
                 indent=2,
             )
         )
-        # Only packages imported by the serving path; ML dependencies stay local.
+        # Vercel runs the ASGI app directly. Uvicorn is for local execution.
         config = tomllib.loads((ROOT / "pyproject.toml").read_text())
         dependencies = [
-            d for d in config["project"]["dependencies"] if not d.startswith(("pandas", "uvicorn"))
+            dependency
+            for dependency in config["project"]["dependencies"]
+            if not dependency.startswith("uvicorn")
         ]
         project = (
             '[project]\nname = "recomendai-deployment"\nversion = "0.4.0"\nrequires-python = ">=3.12,<3.13"\ndependencies = '

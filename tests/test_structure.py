@@ -11,6 +11,8 @@ from recomendai.ml.serialization import load_trained_model
     ('recomendai.cf', 'ItemItemCF'),
 ])
 def test_legacy_pickle_class_references(module, name):
+    if module == 'recomendai.ml_models':
+        pytest.importorskip("scipy")
     # Protocol 0 GLOBAL records encode the module path used by existing artifacts.
     payload = f'c{module}\n{name}\n.'.encode()
     cls = load_trained_model(BytesIO(payload))

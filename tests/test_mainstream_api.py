@@ -235,8 +235,8 @@ def test_export_cli_keeps_original_base_output(monkeypatch,capsys):
 
 @pytest.fixture
 def packaging_study(enriched,tmp_path):
-    import pyarrow as pa
-    import pyarrow.parquet as pq
+    pa = pytest.importorskip("pyarrow")
+    pq = pytest.importorskip("pyarrow.parquet")
     from recomendai.ml.enrich_catalog import candidate_movie_attributes,file_sha256,CLASSIFIER_VERSION
     from recomendai.recommendation.candidate_policy import CandidatePolicy
     meta=json.loads((enriched/'metadata.json').read_text())
@@ -376,7 +376,13 @@ def test_discovery_filters_before_topk_and_genre_options(enriched, monkeypatch):
         assert contexts == [[0]]
         assert data['filters']['max_letterboxd_ratings'] == 20000
         assert data['filters']['genres'] == ['Drama']
+        multiple = upload(client, genres=['Drama', 'Comedy'], max_letterboxd_ratings='20000')
+        assert multiple.status_code == 200
+        assert [m['id'] for m in multiple.json()['recommendations']] == ['second', 'first']
+        assert multiple.json()['filters']['genres'] == ['Drama', 'Comedy']
         assert upload(client, max_letterboxd_ratings='9999').status_code == 422
+        assert upload(client, profile='unrestricted', max_letterboxd_ratings='0').status_code == 200
+        assert upload(client, min_letterboxd_ratings='0', max_letterboxd_ratings='0').status_code == 200
         assert upload(client, genres=['not-a-genre']).status_code == 422
         assert upload(client, max_letterboxd_ratings='-1').status_code == 422
 

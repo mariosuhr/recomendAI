@@ -2,7 +2,6 @@
 import os
 import zipfile
 import numpy as np
-import pandas as pd
 import pytest
 from recomendai.ml.item_item import ItemItemCF
 
@@ -10,6 +9,7 @@ DATASET = os.getenv('MOVIELENS_ZIP')
 pytestmark = pytest.mark.skipif(not DATASET,reason='Set MOVIELENS_ZIP to run reference regression')
 
 def test_item_item_reference():
+    pd = pytest.importorskip("pandas")
     columns = ['user_id', 'item_id', 'rating', 'timestamp']
     with zipfile.ZipFile(DATASET) as archive:
         with archive.open('ml-100k/u1.base') as source:

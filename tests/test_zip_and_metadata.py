@@ -110,6 +110,27 @@ def test_http_equivalence_and_invalid_combinations(tmp_path, monkeypatch):
         assert c.get("/api/v1/movies/history").json()["metadata_status"] == "local"
 
 
+@pytest.mark.parametrize(
+    ("files", "code"),
+    [
+        (
+            {"letterboxd_zip": ("export.zip", b"invalid"), "ratings_file": ("ratings.csv", b"")},
+            "INVALID_UPLOAD",
+        ),
+        ({"letterboxd_zip": ("export.zip", b"invalid")}, "INVALID_ZIP"),
+        ({"ratings_file": ("ratings.csv", b"")}, "INVALID_FILTERS"),
+    ],
+)
+def test_recommendation_validates_upload_and_filters_in_order(files, code):
+    with TestClient(create_app(Stub())) as client:
+        response = client.post(
+            "/api/v1/recommendations", data={"max_letterboxd_ratings": "0"}, files=files
+        )
+
+    assert response.status_code == 422
+    assert response.json()["code"] == code
+
+
 @pytest.fixture
 def service(tmp_path, monkeypatch):
     p = tmp_path / "index.json"

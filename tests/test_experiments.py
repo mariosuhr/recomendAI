@@ -1,7 +1,9 @@
 import json,pickle
 import numpy as np
 import pytest
-pytest.importorskip('pyarrow');pytest.importorskip('scipy');pytest.importorskip('threadpoolctl')
+pytest.importorskip("pandas")
+pytest.importorskip("pyarrow")
+pytest.importorskip("scipy")
 from scipy import sparse
 from recomendai.ml.data import partition,Data
 from recomendai.ml.models import Popularity,Neighbors

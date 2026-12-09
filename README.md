@@ -56,21 +56,67 @@ Se você já tem o bundle `letterboxd-2026-mf64-64089fce-v1-mainstream-r1-v3`, a
 
 Para enriquecer os detalhes localmente, configure `TMDB_READ_ACCESS_TOKEN` no backend e gere o índice com `python scripts/build_movie_index.py` no ambiente `.[data]`, com o Parquet original disponível.
 
-## Arquitetura e validação
+## Arquitetura
 
-A extensão usa TypeScript, Vite e Manifest V3. O backend usa FastAPI e NumPy para calcular o perfil do usuário a partir das avaliações e ordenar os candidatos. O TMDB fornece metadados enriquecidos, com cache SQLite na API. O treinamento e a avaliação offline ficam separados da inferência. [Mapa do backend](docs/estrutura.md)
+A extensão usa TypeScript, Vite e Manifest V3. A API FastAPI recebe o histórico por ZIP ou CSVs, delega a geração de recomendações ao backend NumPy e consulta o TMDB para enriquecer os detalhes. Os metadados usam cache SQLite. A coleta, a persistência do navegador e as mensagens entre a interface e o worker ficam em módulos próprios. [Mapa do projeto](docs/estrutura.md)
 
-A fatoração com 64 fatores obteve NDCG@10 de **0,046649**, frente a **0,010109** da popularidade e **0,016374** do item-item. A avaliação usou 26.306 usuários de teste, sem amostragem de negativos. O item-item usou 20% dos usuários de treino; a comparação registra essa diferença e as limitações da avaliação. [Comparação dos modelos](reports/experiments/item20_comparison.md) · [Validação Mainstream v3](reports/mainstream/foldin_confirmation_v3.md)
+## Como funciona o modelo de ML
+
+O recomendador usa **fatoração de matrizes com 64 fatores latentes**, uma técnica de filtragem colaborativa que aprende padrões nas notas da comunidade. Cada filme recebe um vetor numérico. A partir das notas reconhecidas no histórico, a API calcula um vetor para o novo usuário e estima a afinidade com cada filme, considerando a média geral, os vieses de usuário e de filme e a interação entre os vetores. [Fatoração de matrizes](https://developers.google.com/machine-learning/recommendation/collaborative/matrix?hl=pt-br)
+
+Esse cálculo é chamado de *fold-in*. Ele roda em CPU com NumPy e usa os vetores já aprendidos no treinamento com PyTorch. As avaliações com suporte entram no cálculo do perfil. Os filtros e a exclusão dos assistidos são aplicados aos candidatos que podem aparecer na resposta.
+
+A fonte de dados reúne cerca de **141 milhões de avaliações de 263 mil usuários**, com aproximadamente 157 mil filmes. O recorte de 1965 em diante mantém **133.231 títulos**. O componente colaborativo exige pelo menos 20 notas no treino. Filmes com suporte menor recebem uma pontuação de referência por média suavizada. [Auditoria da fonte](reports/letterboxd2026/ratings_audit.json)
+
+### Por que a fatoração
+
+- **Popularidade regularizada** ordena os filmes pela média suavizada das notas.
+- **Item-item** usa as relações entre os filmes que o usuário avaliou e os candidatos.
+- **Fatoração de matrizes** aprende vetores de filmes e usuários a partir das avaliações.
+
+O benchmark de tempo e memória levou ao uso de **20% dos usuários de treino** no item-item, com seus históricos completos. A popularidade e a fatoração usaram todo o treino. A fatoração obteve o maior NDCG@10 e o menor RMSE. O artefato medido ocupou **37,7 MiB**. O do item-item ocupou **81,2 MiB**. [Comparação dos modelos](reports/experiments/item20_comparison.md)
+
+### Como os modelos foram avaliados
+
+A divisão reservou **80% dos usuários para treino, 10% para validação e 10% para teste**, sem sobreposição. Na validação e no teste, 80% das notas de cada usuário formaram o contexto e 20% ficaram ocultas. Um filme oculto era considerado relevante quando tinha pelo menos quatro estrelas. A validação definiu as configurações antes do teste final, que comparou os modelos nos mesmos **26.306 usuários**, com o catálogo completo e sem amostragem de negativos.
+
+| Modelo | Avaliações no treino | NDCG@10 ↑ | Recall@10 ↑ | RMSE ↓ |
+| --- | ---: | ---: | ---: | ---: |
+| Popularidade regularizada | 105,3 milhões | 0,010109 | 0,004023 | 0,8063 |
+| Item-item | 21,1 milhões | 0,016374 | 0,003239 | 0,7714 |
+| **Fatoração com 64 fatores** | **105,3 milhões** | **0,046649** | **0,008725** | **0,7566** |
+
+O **NDCG@10** valoriza acertos nas primeiras posições, o **Recall@10** mede a fração de filmes relevantes recuperados entre os dez primeiros e o **RMSE** mede o erro das notas estimadas. O item-item teve cobertura de catálogo de **11,76%**, e a fatoração de **6,89%**. Os ganhos observados refletem tanto o algoritmo quanto o volume de treinamento.
+
+Na confirmação do ajuste de inferência, uma parte separada da validação comparou as regularizações com os mesmos candidatos e pesos. O **NDCG@10 subiu 10,16%** e o **Recall@10 subiu 28,58%** para os candidatos elegíveis. Esses ganhos pertencem à validação. Os valores da tabela vêm do teste reservado anterior. [Confirmação Mainstream v3](reports/mainstream/foldin_confirmation_v3.md)
+
+A base fornece avaliações sem data, o que limita análises temporais. A identificação dos filmes depende do catálogo e do que o histórico informa. A calibração das notas previstas continua pendente. O ranking preserva a pontuação bruta, e o campo `estimated_rating` usa a escala de 0,5 a 5.
+
+## Testes e verificações
+
+A suíte Python cobre importação ZIP e CSV, identificação pelos links do Letterboxd, exclusão de assistidos, filtros, diversidade de franquias, paridade do ranking e degradação quando os metadados estão indisponíveis. A suíte da extensão cobre formulários, parser de páginas, mensagens do worker, armazenamento e retomada da coleta, além da exibição dos cards.
+
+Na última verificação, passaram **187 testes Python**, incluindo as regressões com o modelo treinado e com o MovieLens 100K, e **59 testes da extensão**. Os builds local e de produção passaram. A demonstração sintética retornou a mesma resposta com ZIP e com os CSVs separados. Um teste no Chromium abriu a extensão, coletou um perfil sintético, consultou a API local e recuperou o resultado ao recarregar o painel.
+
+Para a suíte Python completa, use Python 3.12:
+
+```bash
+python -m pip install -e '.[test,data,ml]'
+python -m pytest -q
+```
+
+Os testes com artefatos treinados usam os arquivos locais quando disponíveis. A regressão numérica do item-item pode ser ativada com `MOVIELENS_ZIP` apontando para o ZIP original do MovieLens 100K.
 
 Para testar o cliente e gerar o pacote, use Node.js 24, npm e Python 3:
 
 ```bash
 npm --prefix extension ci
 npm --prefix extension test
+npm --prefix extension run build:local
 npm --prefix extension run package
 ```
 
-Para a suíte Python, instale `.[test,data,ml]` em um ambiente Python 3.12 e execute `python -m pytest -q`. As regressões com artefatos reais são opcionais. A [versão anterior com Angular](https://github.com/mariosuhr/recomendAI/tree/archive-angular) fica disponível no histórico do projeto.
+Consulte o [fluxo de experimentos](scripts/README.md) e o [guia de deploy](docs/vercel.md) para os comandos de cada operação.
 
 ## Créditos
 

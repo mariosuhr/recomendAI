@@ -1,8 +1,9 @@
 import json
 import zipfile
 import numpy as np
-import pandas as pd
 import pytest
+
+pd = pytest.importorskip("pandas")
 pytest.importorskip('pyarrow')
 pytest.importorskip('scipy')
 from scipy import sparse

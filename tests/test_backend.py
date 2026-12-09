@@ -95,6 +95,16 @@ def test_import_merges_unique_canonical_identity_with_csv_without_url():
     assert films == [Film('https://letterboxd.com/film/a/', 'Same', 2000, 4.5)]
 
 
+def test_catalog_matches_a_decorated_url_preserved_by_the_importer():
+    source = "https://LETTERBOXD.COM/film/a/?source=export#history"
+    data = f"Name,Year,Letterboxd URI,Rating\nTranslated title,2000,{source},4\n"
+    film, = import_history(data.encode("utf-8"))
+    catalog = Catalog([{"id": "a", "title": "Original title", "year": 2000}], letterboxd_slugs=True)
+
+    assert film.source_id == source
+    assert catalog.match(film) == ("a", None)
+
+
 def test_blank_year_and_rating():
     films=read_csv(b'Name,Year,Rating\nUnknown,,4\nToy Story,1995,\n',ratings=True)
     assert films[0].year is None and films[1].rating is None

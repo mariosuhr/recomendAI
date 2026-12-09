@@ -6,13 +6,20 @@ build-backend = "setuptools.build_meta"
 name = "recomendai-backend"
 version = "0.4.0"
 requires-python = ">=3.12,<3.13"
-dependencies = ["fastapi>=0.115,<1", "uvicorn>=0.30,<1", "numpy==1.26.4", "pandas==2.2.3", "python-multipart>=0.0.20,<1", "threadpoolctl>=3,<4", "httpx>=0.27,<1"]
+dependencies = [
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.30,<1",
+    "numpy==1.26.4",
+    "python-multipart>=0.0.20,<1",
+    "threadpoolctl>=3,<4",
+    "httpx>=0.27,<1",
+]
 
 [project.optional-dependencies]
 local = ["python-dotenv>=1,<2"]
-ml = ["torch>=2.5", "psutil>=6", "threadpoolctl>=3"]
-data = ["pyarrow>=18,<24", "scipy>=1.12,<2"]
-test = ["pytest>=8,<9", "httpx>=0.27,<1"]
+ml = ["torch>=2.5", "psutil>=6"]
+data = ["pandas==2.2.3", "pyarrow>=18,<24", "scipy>=1.12,<2"]
+test = ["pytest>=8,<9"]
 
 [project.scripts]
 recomendai-export-factorization = "recomendai.ml.export:main"
