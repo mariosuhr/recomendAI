@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RecomendAI — prova de coleta</title></head>
+  <body>
+    <header class="profile-bar">
+      <a id="profile-home" class="profile-name" href="https://letterboxd.com/" target="_blank" rel="noopener noreferrer">Perfil no Letterboxd</a>
+      <span class="page-tab" aria-current="page">RecomendAI</span>
+      <span class="brand-note">Extensão independente</span>
+    </header>
+    <main class="watchlist-layout">
+      <div class="film-column">
+        <div class="list-heading"><h1>Suas recomendações</h1><span id="result-count"></span></div>
+        <p id="api-status" role="status" aria-live="polite"></p>
+        <ul id="warnings"></ul>
+        <div id="empty-state" class="empty-state"><strong id="empty-title">Seu próximo filme começa aqui.</strong><p id="empty-copy">Importe as avaliações do perfil pelos controles ao lado. Depois, escolha os filtros e gere suas recomendações.</p></div>
+        <ol id="recommendations" aria-label="Filmes recomendados"></ol>
+        <nav id="recommend-pagination" aria-label="Paginação das recomendações" hidden></nav>
+        <p id="page-status" role="status" class="sr-only"></p>
+      </div>
+      <aside class="sidebar" aria-label="Funções e personalização">
+        <h2 class="sidebar-title">Funções</h2>
+        <p id="error" role="alert"></p>
+        <dl id="saved-profile" class="saved-profile" hidden>
+          <dt>Coletado em</dt><dd id="collected-at"></dd>
+          <dt>Último filme no diário</dt><dd id="last-watched"></dd>
+        </dl>
+        <details id="collection-controls" open><summary>Importar perfil</summary>
+      <form id="start">
+        <label for="username">Usuário do Letterboxd</label>
+        <input id="username" name="username" maxlength="40" pattern="[a-zA-Z0-9_]{1,40}" required autocomplete="off" placeholder="Ex.: mariosuhr">
+        <label for="navigation">Avanço das páginas</label>
+        <select id="navigation"><option value="automatic">Automático, uma página por vez</option><option value="manual">Assistido: avançar quando eu clicar em continuar</option></select>
+        <p class="hint">Abre uma aba de coleta. O envio ao recomendador acontece apenas quando você solicitar.</p>
+        <button id="start-button" type="submit">Iniciar coleta de dados</button>
+      </form>
+      <section id="progress-section" aria-labelledby="progress-title" hidden>
+        <h2 id="progress-title">Progresso</h2>
+        <p id="status" role="status" aria-live="polite">Nenhuma coleta iniciada.</p>
+        <dl><dt>Perfil</dt><dd id="profile">—</dd><dt>Páginas concluídas</dt><dd id="pages">0</dd><dt>Filmes únicos</dt><dd id="watched">0</dd><dt>Notas</dt><dd id="ratings">0</dd></dl>
+        <div class="actions">
+          <button id="show" type="button" disabled>Abrir aba de coleta</button>
+          <button id="pause" type="button" disabled>Pausar</button>
+          <button id="resume" type="button" disabled>Continuar</button>
+          <button id="cancel" type="button" disabled>Encerrar e apagar dados</button>
+          <button id="report" type="button" disabled>Baixar diagnóstico sem histórico</button>
+        </div>
+      </section>
+        </details>
+      <section id="recommend-section" aria-labelledby="recommend-title" hidden>
+        <h2 id="recommend-title">Gerar recomendações</h2>
+        <p>O envio usa o perfil indicado no progresso. A coleta precisa estar completa.</p>
+        <form id="recommend">
+          <label for="recommend-limit">Filmes por página</label>
+          <input id="recommend-limit" type="number" min="1" max="50" value="10" required>
+          <details><summary>Filtros avançados</summary>
+            <label for="min-runtime">Duração mínima em minutos</label><input id="min-runtime" type="number" min="0" max="600" placeholder="Padrão: 60">
+            <label for="min-ratings">Mínimo de avaliações</label><input id="min-ratings" type="number" min="0" max="1000000000" placeholder="Padrão: 10.000">
+            <label for="max-ratings">Máximo de avaliações</label><input id="max-ratings" type="number" min="0" max="1000000000" placeholder="Sem máximo">
+            <div class="filter-label">
+              <label for="concerts">Excluir shows e concertos</label>
+              <button class="filter-help" type="button" aria-label="Sobre o filtro de shows e concertos" aria-describedby="concerts-help">i</button>
+              <span class="filter-tooltip" id="concerts-help" role="tooltip">Remove gravações de shows, turnês e concertos que o catálogo classifica como apresentações musicais ao vivo. Shows sem essa classificação podem passar pelo filtro.</span>
+            </div>
+            <select id="concerts"><option value="true">Sim</option><option value="false">Não</option></select>
+            <div class="filter-label">
+              <label for="extras">Excluir extras</label>
+              <button class="filter-help" type="button" aria-label="Sobre o filtro de extras" aria-describedby="extras-help">i</button>
+              <span class="filter-tooltip" id="extras-help" role="tooltip">Remove materiais de bastidores, making-of e retrospectivas que o catálogo classifica como bônus. Alguns extras podem passar pelo filtro atual.</span>
+            </div>
+            <select id="extras"><option value="true">Sim</option><option value="false">Não</option></select>
+            <div class="genre-heading"><span id="genres-label">Gêneros</span><button id="clear-genres" type="button" hidden>Limpar seleção</button></div>
+            <p id="genres-status" class="hint" role="status" aria-live="polite">Carregando gêneros…</p>
+            <button id="load-genres" type="button" hidden>Tentar carregar gêneros novamente</button>
+            <div id="genres" class="genre-chips" role="group" aria-labelledby="genres-label" aria-describedby="genres-help" aria-busy="true"></div>
+            <p id="genres-help" class="hint">Sem seleção, todos os gêneros são elegíveis. Clique nas opções para combinar gêneros.</p>
+            <p id="genres-error" role="alert"></p>
+          </details>
+          <p class="hint">Ao gerar, você envia as notas e os assistidos coletados ao backend RecomendAI para personalização e exclusão dos filmes identificados.</p>
+          <button id="recommend-button" type="submit" disabled>Gerar recomendações</button>
+        </form>
+      </section>
+      <p class="hint" id="challenge-help" hidden>Se houver desafio, confirme manualmente uma vez na aba de coleta. Se voltar a pedir confirmação, encerre; não repita cliques. Histórico incompleto não será usado para recomendações.</p>
+      </aside>
+    </main>
+    <script type="module" src="/src/ui/dashboard.ts"></script>
+  </body>
+</html>

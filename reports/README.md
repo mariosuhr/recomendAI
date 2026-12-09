@@ -1,15 +1,10 @@
 # Relatórios
 
-Registros das auditorias, benchmarks e validações. São evidências de execuções anteriores, não o estado atual da aplicação. Os resultados antigos são mantidos para comparação e reprodução; não devem ser sobrescritos para refletir mudanças posteriores.
-
-| Pasta | Conteúdo |
+| Relatório | Evidência |
 | --- | --- |
-| `letterboxd2026/` | Auditoria da fonte principal de dados. |
-| `movielens32m/` | Análises das fontes alternativas MovieLens e Beliefs. |
-| `experiments/` | Ambiente, benchmarks e comparação dos modelos. |
-| `mainstream/` | Evolução dos filtros, regularização de inferência e validação dos bundles. |
-| `api/` | Verificação da integração inicial da fatoração com a API. |
-| `deployment/` | Validação HTTP pública da versão hospedada na Vercel, com métricas agregadas e sem histórico bruto. |
-| `frontend/` | Smoke HTTP da integração inicial do Angular; não substitui a suíte atual nem comprova revisão visual. |
+| [Comparação dos modelos](experiments/item20_comparison.md) | Avaliação offline de popularidade, item-item e fatoração. |
+| [Confirmação Mainstream v3](mainstream/foldin_confirmation_v3.md) | Validação do ajuste da regularização de inferência. |
+| [Bundle Mainstream v3](mainstream/bundle_build_v3.json) | Versão e hashes dos pesos e do catálogo do modelo. |
+| [Auditoria do dataset Letterboxd](letterboxd2026/) | Estatísticas da revisão usada no treino. |
 
-A comparação dos modelos está em [experiments/item20_comparison.md](experiments/item20_comparison.md). A confirmação da política mainstream v3 está em [mainstream/foldin_confirmation_v3.md](mainstream/foldin_confirmation_v3.md). Arquivos binários de máscaras fazem parte da reprodução dos estudos; não são resíduos de build.
+O piloto v2, as configurações e as máscaras versionadas sustentam a proveniência dos estudos. A [tag histórica](https://github.com/mariosuhr/recomendAI/tree/archive-angular/reports) preserva o piloto v1, as análises de MovieLens e Beliefs e os registros da integração Angular e do deploy anterior.

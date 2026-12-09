@@ -2,22 +2,22 @@
 
 Produção: https://recomendai-ashen.vercel.app
 
-O projeto `recomendai`, na equipe `mario-henrique-suhrs-projects`, serve o Angular pelo CDN e a API FastAPI por uma função Python 3.12. Usa o plano Hobby, sem domínio próprio. O modelo é o mesmo bundle validado localmente; não há treinamento no servidor.
+O projeto `recomendai`, na equipe `mario-henrique-suhrs-projects`, hospeda a API FastAPI que a extensão consulta. A interface roda no Chrome. A função usa Python 3.12 e o mesmo bundle do modelo validado localmente.
 
 ## Preparar e publicar
 
-Na raiz do repositório, com Node e o ambiente Python configurados:
+Na raiz do repositório, com o ambiente Python configurado e npm disponível para executar a CLI da Vercel:
 
 ```bash
-npm --prefix frontend ci
-npm --prefix frontend run build -- --configuration production,vercel
 .venv/bin/python scripts/prepare_vercel.py --force
-npx --yes vercel@68 deploy .deploy/vercel --project recomendai --scope mario-henrique-suhrs-projects --prod --yes
+npx --yes vercel@68 deploy .deploy/vercel --project recomendai --scope mario-henrique-suhrs-projects --prod --skip-domain --yes
 ```
 
-Faça `npx --yes vercel@68 login` se a sessão estiver expirada. O script exige o bundle `artifacts/letterboxd-factorization-mainstream-v3`, o índice `.data/movie-index.json` e o build Angular. `--force` substitui somente o pacote gerado em `.deploy/vercel/`.
+Faça `npx --yes vercel@68 login` se a sessão estiver expirada. O script exige o bundle `artifacts/letterboxd-factorization-mainstream-v3` e o índice `.data/movie-index.json`. `--force` substitui somente o pacote gerado em `.deploy/vercel/`.
 
-O pacote contém apenas o código de inferência, arquivos estáticos, pesos e metadados comprimidos. Datasets de treino, experimentos, ambientes, logs, relatórios e credenciais não são enviados. A função descomprime o modelo para `/tmp` durante a inicialização; o cache TMDB também é temporário. Os arquivos do modelo não são publicados no CDN.
+O pacote contém o código de inferência, os pesos e os metadados comprimidos. A função descomprime o modelo para `/tmp` durante a inicialização e usa esse diretório para o cache temporário do TMDB. O bundle do modelo fica na função.
+
+Verifique `/health`, `/api/v1/genres`, um envio sintético para `/api/v1/recommendations` e um detalhe em `/api/v1/movies/{slug}` no URL do novo deployment. A raiz `/` deve responder 404. Depois promova o deployment com `npx --yes vercel@68 promote <url-do-deployment> --scope mario-henrique-suhrs-projects --yes`.
 
 O deploy é feito pelo pacote local. Um push no GitHub não dispara automaticamente outra publicação, porque os artefatos do modelo não estão no repositório. Não vincule um build automático apenas ao Git sem antes definir como ele obterá esses artefatos.
 
@@ -29,8 +29,8 @@ A entrada `deployment/vercel_app.py` configura os caminhos do modelo e cache ant
 
 ## Limites e validação
 
-A configuração Angular `vercel` limita os arquivos a **4 MB por envio, somados**, para deixar margem ao limite padrão de corpo das [Vercel Functions](https://vercel.com/docs/functions/limitations). Arquivos maiores podem ser usados localmente. Não foi ativado nenhum recurso pago para ampliar esse limite.
+A extensão limita os arquivos a **4 MB por envio, somados**, para deixar margem ao limite de corpo das [Vercel Functions](https://vercel.com/docs/functions/limitations). A API local aceita arquivos maiores dentro dos limites de cada endpoint.
 
-A primeira requisição da API pode demorar mais pela inicialização do modelo. O histórico importado continua sem persistência; os perfis de descoberta permanecem no `localStorage` do navegador.
+A primeira requisição da API pode demorar mais pela inicialização do modelo. A extensão guarda as coletas por perfil no navegador.
 
-O relatório [reports/deployment/vercel.json](../reports/deployment/vercel.json) registra a validação pública: página e assets, health, ZIP e CSVs equivalentes, 50 recomendações, detalhes e pôsteres reais. A consulta HTTP de `/model/model.npz` retornou 404. A verificação foi HTTP, sem revisão visual automatizada em navegador.
+O [relatório histórico de deploy](https://github.com/mariosuhr/recomendAI/blob/archive-angular/reports/deployment/vercel.json) registra a implantação que também servia a interface Angular.

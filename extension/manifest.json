@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "114",
+  "name": "RecomendAI para Letterboxd",
+  "version": "0.5.12",
+  "description": "Colete notas públicas e descubra recomendações no perfil do Letterboxd, com envio iniciado por você.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://recomendai-ashen.vercel.app/*"
+  ],
+  "action": {
+    "default_title": "Abrir RecomendAI"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://letterboxd.com/*"
+      ],
+      "include_globs": [
+        "https://letterboxd.com/*/"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "dashboard.html",
+        "dashboard.js",
+        "assets/*"
+      ],
+      "matches": [
+        "https://letterboxd.com/*"
+      ]
+    }
+  ]
+}

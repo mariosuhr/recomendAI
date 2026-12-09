@@ -11,15 +11,12 @@ router = APIRouter()
 @router.get("/health")
 def health(request: Request):
     fitted = request.app.state.model
-    eligible = getattr(fitted, "eligible", None)
     return {
         "status": "ok",
         "model_version": fitted.metadata["version"],
-        "algorithm": fitted.metadata.get("algorithm", "item_item"),
+        "algorithm": fitted.metadata["algorithm"],
         "catalog_movies": len(fitted.catalog.movies),
-        "personalized_movies": (
-            int(eligible.sum()) if eligible is not None else len(fitted.catalog.movies)
-        ),
+        "personalized_movies": int(fitted.eligible.sum()),
     }
 
 
@@ -59,7 +56,7 @@ def recommend(
     profile: Annotated[
         Literal["mainstream", "unrestricted"] | None,
         Form(
-            description="Perfil de candidatos: mainstream por padrão no modelo Letterboxd; unrestricted desativa os filtros, salvo overrides explícitos. O modelo legado aceita apenas opções omitidas."
+            description="Perfil de candidatos: mainstream por padrão; unrestricted desativa os filtros, salvo overrides explícitos."
         ),
     ] = None,
     min_runtime_minutes: Annotated[
@@ -125,38 +122,17 @@ def recommend(
             raise AppError("INVALID_FILTERS", "Selecione gêneros disponíveis no catálogo.", 422)
         films = import_history(ratings_data, watched_data)
         fitted = request.app.state.model
-        options = {
-            "profile": profile or "mainstream",
-            "min_runtime_minutes": min_runtime_minutes,
-            "min_letterboxd_ratings": min_letterboxd_ratings,
-            "exclude_concerts": exclude_concerts,
-            "exclude_extras": exclude_extras,
-        }
-        if max_letterboxd_ratings is not None:
-            options["max_letterboxd_ratings"] = max_letterboxd_ratings
-        if genres:
-            options["genres"] = genres
-        if fitted.metadata.get("format") == 2:
-            result = fitted.recommend(films, limit * pages, **options)
-        else:
-            if any(
-                value is not None
-                for value in (
-                    profile,
-                    min_runtime_minutes,
-                    min_letterboxd_ratings,
-                    exclude_concerts,
-                    exclude_extras,
-                    max_letterboxd_ratings,
-                    genres,
-                )
-            ):
-                raise AppError(
-                    "FILTERS_UNSUPPORTED",
-                    "Filtros de candidatos exigem um artefato Letterboxd enriquecido; o modelo legado não oferece esses metadados.",
-                    422,
-                )
-            result = fitted.recommend(films, limit * pages)
+        result = fitted.recommend(
+            films,
+            limit * pages,
+            profile=profile or "mainstream",
+            min_runtime_minutes=min_runtime_minutes,
+            min_letterboxd_ratings=min_letterboxd_ratings,
+            exclude_concerts=exclude_concerts,
+            exclude_extras=exclude_extras,
+            max_letterboxd_ratings=max_letterboxd_ratings,
+            genres=genres,
+        )
         if watched_data is None:
             result["warnings"].append(
                 "Sem watched.csv: filmes assistidos sem nota e ausentes de ratings.csv podem ser recomendados."

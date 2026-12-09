@@ -1,3 +1,4 @@
+import hashlib
 import json
 import numpy as np
 import pytest
@@ -5,34 +6,26 @@ from fastapi.testclient import TestClient
 from recomendai.api import create_app
 from recomendai.recommendation.catalog import Film, Catalog
 from recomendai.errors import AppError
-from recomendai.recommendation.legacy import Model
+from recomendai.recommendation.factorization import FactorizationModel, catalog_digest
 from recomendai.importers.csv import read_csv, import_history, MAX_FILE_BYTES
 
 @pytest.fixture
 def model(tmp_path):
-    movies=[{"id":1,"title":"Toy Story","year":1995},{"id":2,"title":"GoldenEye","year":1995},{"id":3,"title":"Four Rooms","year":1995}]
-    (tmp_path/'metadata.json').write_text(json.dumps({"format":1,"version":"test","k":50,"reg_user":15,"movies":movies}))
-    np.savez(tmp_path/'model.npz',sim=np.array([[0,.5,0],[.5,0,0],[0,0,0]]),bi=np.array([.2,.1,0]),mu=3.)
-    return Model(tmp_path)
-
-def test_external_formula_and_exclusion(model):
-    result=model.recommend([Film('toy-story','Toy Story',1995,4.5)],10)
-    recs={r['id']:r for r in result['recommendations']}
-    bu=(4.5-3-.2)/16
-    assert set(recs)=={2,3}
-    assert recs[2]['score']==pytest.approx(3+bu+.1+(4.5-3-bu-.2))
-    assert recs[3]['score']==pytest.approx(3+bu)
-    assert recs[3]['fallback'] and not recs[2]['fallback']
-    assert result['diagnostics']['ratings_used']==1
-    result=model.recommend([Film('a','Toy Story',1995,.5),Film('b','Four Rooms',1995,None)],10)
-    assert [r['id'] for r in result['recommendations']]==[2]
-
-def test_empty_candidates(model):
-    result=model.recommend([Film('a','Toy Story',1995,4),Film('b','Four Rooms',1995,None),Film('c','GoldenEye',1995,None)],10)
-    assert result['recommendations']==[]
-
-def test_insufficient_history(model):
-    with pytest.raises(AppError,match='Nenhuma avaliação'): model.recommend([Film('x','New Movie',2026,5)],10)
+    movies = [
+        {"id": slug, "title": title, "year": 1995, "runtime_minutes": 90, "letterboxd_rating_count": 20000}
+        for slug, title in [("toy-story", "Toy Story"), ("goldeneye", "GoldenEye"), ("four-rooms", "Four Rooms")]
+    ]
+    weights = tmp_path / "model.npz"
+    np.savez(weights, Q=np.zeros((3, 2)), itembias=np.zeros(3), fallback=np.full(3, 3.0),
+             count=np.full(3, 30), mu=3.0)
+    metadata = {
+        "format": 2, "algorithm": "matrix_factorization", "version": "test", "factors": 2,
+        "reg": 0.1, "min_train_support": 20, "movies": movies,
+        "catalog_sha256": catalog_digest(movies),
+        "weights_sha256": hashlib.sha256(weights.read_bytes()).hexdigest(),
+    }
+    (tmp_path / "metadata.json").write_text(json.dumps(metadata))
+    return FactorizationModel(tmp_path)
 
 def test_catalog_conservative():
     cat=Catalog([{'id':1,'title':'Birds, The','year':1963},{'id':2,'title':'Dune','year':1984},{'id':3,'title':'Dune','year':1984}])
@@ -44,7 +37,7 @@ def test_catalog_conservative():
 
 def test_invalid_artifacts(tmp_path,monkeypatch):
     monkeypatch.setenv('MODEL_DIR',str(tmp_path))
-    with pytest.raises(RuntimeError,match='recomendai-prepare'):
+    with pytest.raises(RuntimeError,match='recomendai-export-factorization'):
         with TestClient(create_app()): pass
 
 
@@ -90,6 +83,17 @@ def test_duplicate_rating_preserves_last_nonblank():
     assert len(films)==2
     assert films[0].rating==4.5
 
+def test_import_keeps_distinct_canonical_films_with_same_title_year():
+    films = import_history(b'Name,Year,Letterboxd URI,Rating\nSame,2000,https://letterboxd.com/film/a/,4\nSame,2000,https://letterboxd.com/film/b/,3\n')
+    catalog = Catalog([{'id': 'a', 'title': 'Same', 'year': 2000}, {'id': 'b', 'title': 'Same', 'year': 2000}], letterboxd_slugs=True)
+    assert len(films) == 2
+    assert [catalog.match(f)[0] for f in films] == ['a', 'b']
+
+def test_import_merges_unique_canonical_identity_with_csv_without_url():
+    films = import_history(b'Name,Year,Rating\nSame,2000,4.5\n',
+        b'Name,Year,Letterboxd URI\nSame,2000,https://letterboxd.com/film/a/\n')
+    assert films == [Film('https://letterboxd.com/film/a/', 'Same', 2000, 4.5)]
+
 
 def test_blank_year_and_rating():
     films=read_csv(b'Name,Year,Rating\nUnknown,,4\nToy Story,1995,\n',ratings=True)
@@ -101,7 +105,7 @@ def test_api_csv_and_watched_exclusion(model):
         response=upload(client,watched=WATCHED)
         assert response.status_code==200
         data=response.json()
-        assert [r['id'] for r in data['recommendations']]==[3]
+        assert [r['id'] for r in data['recommendations']]==['four-rooms']
         assert data['diagnostics']['watched_collected']==2
         assert data['diagnostics']['ratings_used']==1
         assert not any('Sem watched.csv' in w for w in data['warnings'])

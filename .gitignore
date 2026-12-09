@@ -13,6 +13,10 @@ htmlcov/
 /artifacts/
 /experiments/
 /.cache/
+/outputs/
+
+# Local editor settings
+/.idea/
 
 # Local credentials (keep the configuration example)
 .env

@@ -1,4 +1,4 @@
-"""Package the frontend, serving code and selected local model for Vercel."""
+"""Package the API and selected local model for Vercel."""
 
 import argparse
 import gzip
@@ -24,8 +24,7 @@ def digest(path):
 def prepare(force=False):
     bundle = ROOT / "artifacts/letterboxd-factorization-mainstream-v3"
     index = ROOT / ".data/movie-index.json"
-    frontend = ROOT / "frontend/dist/frontend/browser"
-    for path in (bundle / "metadata.json", bundle / "model.npz", index, frontend / "index.html"):
+    for path in (bundle / "metadata.json", bundle / "model.npz", index):
         if not path.is_file():
             raise FileNotFoundError(f"Required deployment input missing: {path}")
     metadata = json.loads((bundle / "metadata.json").read_text())
@@ -47,7 +46,6 @@ def prepare(force=False):
                 serving / package,
                 ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
             )
-        shutil.copytree(frontend, stage / "public")
         shutil.copyfile(ROOT / "deployment/vercel_app.py", stage / "app.py")
         assets = stage / "model"
         assets.mkdir()
@@ -88,7 +86,6 @@ def prepare(force=False):
                     "$schema": "https://openapi.vercel.sh/vercel.json",
                     "framework": "fastapi",
                     "functions": {"app.py": {"maxDuration": 60, "includeFiles": "model/**"}},
-                    "rewrites": [{"source": "/", "destination": "/index.html"}],
                 },
                 indent=2,
             )

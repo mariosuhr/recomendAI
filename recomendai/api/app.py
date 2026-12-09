@@ -24,7 +24,7 @@ def create_app(model=None):
                 )
             except (OSError, ValueError, KeyError, TypeError) as e:
                 raise RuntimeError(
-                    "Artefatos ausentes ou inválidos. Execute recomendai-export-factorization para o modelo Letterboxd; recomendai-prepare prepara apenas o legado MovieLens."
+                    "Artefatos Letterboxd ausentes ou inválidos. Execute recomendai-export-factorization."
                 ) from e
             app.state.movie_details = MovieDetails()
             app.state.genres = sorted(

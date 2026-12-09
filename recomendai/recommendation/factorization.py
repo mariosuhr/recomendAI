@@ -6,6 +6,8 @@ import numpy as np
 from recomendai.recommendation.catalog import Catalog
 from recomendai.errors import AppError
 from recomendai.recommendation.candidate_policy import CandidatePolicy
+from recomendai.recommendation.franchise_diversity import diversify_ranking, franchise_key
+from recomendai.recommendation.serving_exclusions import AUDITED_EXCLUDED_SLUGS
 
 DEFAULT_MODEL_DIR = 'artifacts/letterboxd-factorization-mainstream-v3'
 
@@ -40,6 +42,11 @@ class FactorizationModel:
         if not self.eligible.any():raise ValueError('No movies meet training support')
         self.catalog=Catalog(movies,letterboxd_slugs=True)
         self.positions={m['id']:i for i,m in enumerate(movies)}
+        self.franchises = tuple(map(franchise_key, movies))
+        self.audited_exclusions = np.array(
+            [self.positions[slug] for slug in AUDITED_EXCLUDED_SLUGS if slug in self.positions],
+            dtype=int,
+        )
 
     def score(self,ids,ratings):
         # Same regularized fold-in and dtype/operation order as the evaluated model.
@@ -74,13 +81,20 @@ class FactorizationModel:
         if not np.isfinite(scores).all():raise AppError('MODEL_ERROR','O modelo não conseguiu calcular recomendações válidas.',500)
         # Policy applies only to outputs. All matched, supported ratings above contribute to fold-in.
         candidate_mask,filters=policy.evaluate(self.catalog.movies)
-        candidate_mask=candidate_mask.copy()
+        # This serving restriction also applies with unrestricted filters.
+        excluded_by_audit = int(candidate_mask[self.audited_exclusions].sum())
+        candidate_mask[self.audited_exclusions] = False
+        filters['candidate_eligible'] -= excluded_by_audit
+        filters['candidate_excluded'] += excluded_by_audit
+        filters['excluded_by_reason']['audited_exclusion'] = int(self.audited_exclusions.size)
         candidate_mask[list(watched)]=False
         filters['candidate_unseen']=int(candidate_mask.sum())
         filters['candidate_watched']=filters['candidate_eligible']-filters['candidate_unseen']
         # Stable catalog-order tie-break, including the unrestricted offline-evaluator ranking.
         candidates=np.flatnonzero(candidate_mask & np.isfinite(scores))
-        chosen=candidates[np.lexsort((candidates,-scores[candidates]))[:limit]]
+        ranked = candidates[np.lexsort((candidates, -scores[candidates]))]
+        chosen = (diversify_ranking(ranked, self.franchises, limit)
+                  if profile == 'mainstream' else ranked[:limit])
         outside_scale=(scores<.5)|(scores>5)
         raw_scores_outside_scale=int(outside_scale[candidates].sum())
         estimated_ratings_clipped=int(outside_scale[chosen].sum())
@@ -93,8 +107,10 @@ class FactorizationModel:
                 'fallback':not bool(self.eligible[index])})
         found=sum(f.rating is not None for f in films)
         warnings=[]
+        if len(chosen) < min(limit, len(ranked)):
+            warnings.append('Os candidatos disponíveis não preenchem a lista sem exceder o limite de filmes da mesma franquia.')
         if estimated_ratings_clipped:
-            warnings.append('Há recomendações com pontuações fora da escala de 0,5 a 5: a ordenação usa a pontuação bruta e a nota estimada é limitada à escala. Essa nota não representa confiança na previsão.')
+            warnings.append('Há recomendações com pontuações fora da escala de 0,5 a 5. A nota estimada é limitada à escala e não representa confiança na previsão.')
         if not len(candidates):warnings.append('Nenhum candidato atende aos filtros após excluir os assistidos; os filtros não foram relaxados. Consulte filters para contagens e motivos.')
         if any(value for reason,value in filters['excluded_by_reason'].items() if 'missing' in reason):
             warnings.append('Metadados necessários aos filtros estão ausentes em parte do catálogo; esses candidatos foram excluídos.')
@@ -111,7 +127,4 @@ class FactorizationModel:
 
 
 def load_model(path):
-    metadata=json.loads((Path(path)/'metadata.json').read_text(encoding='utf8'))
-    if metadata.get('format')==2:return FactorizationModel(path)
-    from recomendai.recommendation.legacy import Model
-    return Model(path)
+    return FactorizationModel(path)

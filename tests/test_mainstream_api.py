@@ -9,7 +9,6 @@ from fastapi.testclient import TestClient
 from recomendai.api import create_app
 from recomendai.recommendation.catalog import Film
 from recomendai.recommendation.factorization import FactorizationModel, catalog_digest
-from recomendai.recommendation.legacy import Model
 
 
 @pytest.fixture
@@ -77,6 +76,35 @@ def test_unrestricted_uses_original_scores_and_overrides_are_effective(enriched)
     assert len(data['recommendations'])==5
 
 
+@pytest.mark.parametrize('profile', ['mainstream', 'unrestricted'])
+def test_audited_titles_stay_excluded_with_filters_disabled(enriched, profile):
+    path = enriched / 'metadata.json'
+    metadata = json.loads(path.read_text())
+    slugs = (
+        'harry-styles-one-night-in-manchester',
+        'descendants-2015',
+        'one-crazy-summer-a-look-back-at-gravity-falls',
+    )
+    for index, slug in zip((1, 2, 3), slugs):
+        metadata['movies'][index]['id'] = slug
+    metadata['catalog_sha256'] = catalog_digest(metadata['movies'])
+    path.write_text(json.dumps(metadata))
+
+    with TestClient(create_app(FactorizationModel(enriched))) as client:
+        response = upload(client, profile=profile, min_runtime_minutes='0',
+                          min_letterboxd_ratings='0', exclude_concerts='false',
+                          exclude_extras='false', limit='1', pages='5')
+
+    assert response.status_code == 200
+    data = response.json()
+    assert {film['id'] for film in data['recommendations']} == {'first', 'second'}
+    filters = data['filters']
+    assert filters['excluded_by_reason']['audited_exclusion'] == 3
+    assert filters['candidate_excluded'] == 3
+    assert filters['candidate_eligible'] == 4
+    assert filters['candidate_watched'] == 2
+
+
 def test_empty_candidates_have_counts_and_never_relax(enriched):
     with TestClient(create_app(FactorizationModel(enriched))) as client:
         result=upload(client,min_letterboxd_ratings='1000000000')
@@ -87,6 +115,48 @@ def test_empty_candidates_have_counts_and_never_relax(enriched):
     assert data['filters']['candidate_excluded']==7
     assert data['filters']['excluded_by_reason']
     assert any('não foram relaxados' in warning for warning in data['warnings'])
+
+
+def test_mainstream_diversifies_the_rank_before_pagination(enriched, monkeypatch):
+    path = enriched / 'metadata.json'
+    metadata = json.loads(path.read_text())
+    template = dict(metadata['movies'][4])
+    star_wars = ['star-wars', 'the-empire-strikes-back', 'return-of-the-jedi']
+    collection = ['collection-one', 'collection-two', 'collection-three']
+    independent = [f'independent-{number}' for number in range(6)]
+    raw_ranking = star_wars + collection + independent
+    movies = [metadata['movies'][0]] + [
+        dict(template, id=slug, title=slug, genres=['Science Fiction'] if slug in star_wars else [])
+        for slug in raw_ranking
+    ]
+    for movie in movies[4:7]:
+        movie['tmdb_collection_id'] = 123
+    weights = enriched / 'model.npz'
+    size = len(movies)
+    np.savez(weights, Q=np.zeros((size, 2)), itembias=np.zeros(size),
+             fallback=np.full(size, 3.), count=np.full(size, 30), mu=3.)
+    metadata.update(movies=movies, catalog_sha256=catalog_digest(movies),
+                    weights_sha256=hashlib.sha256(weights.read_bytes()).hexdigest())
+    path.write_text(json.dumps(metadata))
+    model = FactorizationModel(enriched)
+    scores = np.linspace(4.9, 3., size)
+    monkeypatch.setattr(model, 'score', lambda ids, ratings: scores)
+
+    with TestClient(create_app(model)) as client:
+        request = {'limit': '3', 'pages': '4'}
+        mainstream = upload(client, **request).json()
+        unrestricted = upload(client, profile='unrestricted', **request).json()
+        narrow = upload(client, genres='Science Fiction', **request).json()
+
+    expected = [star_wars[0], collection[0], independent[0], star_wars[1], collection[1],
+                *independent[1:], star_wars[2], collection[2]]
+    assert [movie['id'] for movie in mainstream['recommendations']] == expected
+    assert [movie['score'] for movie in mainstream['recommendations']] == [
+        scores[model.positions[slug]] for slug in expected
+    ]
+    assert [movie['id'] for movie in unrestricted['recommendations']] == raw_ranking
+    assert [movie['id'] for movie in narrow['recommendations']] == star_wars[:1]
+    assert any('mesma franquia' in warning for warning in narrow['warnings'])
 
 
 @pytest.mark.parametrize('options',[{'profile':'unknown'},{'min_runtime_minutes':'-1'},
@@ -121,14 +191,16 @@ def test_fold_in_regularization_is_independent_and_validated(enriched):
     with pytest.raises(ValueError,match='parameters'):FactorizationModel(enriched)
 
 
-def test_legacy_default_compatibility_and_explicit_filters_rejected(tmp_path):
+def test_api_rejects_movielens_100k_artifacts(tmp_path, monkeypatch):
     movies=[{'id':1,'title':'History','year':2000},{'id':2,'title':'First','year':2000}]
     (tmp_path/'metadata.json').write_text(json.dumps({'format':1,'version':'legacy','k':1,'reg_user':15,'movies':movies}))
     np.savez(tmp_path/'model.npz',sim=np.array([[0,.5],[.5,0]]),bi=np.zeros(2),mu=3.)
-    with TestClient(create_app(Model(tmp_path))) as client:
-        assert upload(client).status_code==200
-        response=upload(client,profile='unrestricted')
-        assert response.status_code==422 and response.json()['code']=='FILTERS_UNSUPPORTED'
+    monkeypatch.setenv('MODEL_DIR', str(tmp_path))
+    with pytest.raises(RuntimeError, match='recomendai-export-factorization') as error:
+        with TestClient(create_app()):
+            pass
+    assert isinstance(error.value.__cause__, ValueError)
+    assert 'Unsupported factorization artifact' in str(error.value.__cause__)
 
 
 def test_prediction_clipping_counts_only_unseen_eligible_candidates(enriched,monkeypatch):

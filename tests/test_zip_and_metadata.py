@@ -59,7 +59,7 @@ class Stub:
     metadata = {"version": "test"}
     catalog = Catalog([{"id": "history", "title": "History", "year": 2000}])
 
-    def recommend(self, films, limit):
+    def recommend(self, films, limit, **options):
         return {
             "model_version": "test",
             "recommendations": [],
