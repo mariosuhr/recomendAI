@@ -39,4 +39,4 @@ recomendai-export-factorization --root experiments/letterboxd-novo \
 
 - `python scripts/audit_letterboxd.py` confere a integridade da fonte de treino e gera o relatório da auditoria.
 - `recomendai-dataset --help` descreve a preparação independente do MovieLens 32M. As análises exploratórias de MovieLens e Beliefs estão na [tag histórica](https://github.com/mariosuhr/recomendAI/tree/archive-angular/scripts).
-- A geração do índice de metadados para uso local está no [README](../README.md#modelo-treinado-em-execução-local). O empacotamento do backend está no [guia de deploy](../docs/vercel.md).
+- Use `python scripts/build_movie_index.py --help` para consultar as opções de geração do índice de metadados. O empacotamento do backend está no [guia de deploy](../docs/vercel.md).

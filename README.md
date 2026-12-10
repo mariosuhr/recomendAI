@@ -2,7 +2,7 @@
 
 O RecomendAI é uma extensão para Chrome que recomenda filmes dentro do Letterboxd utilizando machine learning. Você escolhe um perfil público, a extensão coleta o histórico e gera recomendações personalizadas. A API usa as notas para ordenar os filmes e exclui os assistidos que conseguiu identificar.
 
-[Baixar extensão v0.5.12](https://github.com/mariosuhr/recomendAI/releases/tag/v0.5.12) · [Testar com dados de exemplo](#experimentar-sem-conta) · [Documentação da API](https://recomendai-ashen.vercel.app/docs)
+[Baixar extensão v0.5.12](https://github.com/mariosuhr/recomendAI/releases/tag/v0.5.12) · [Documentação da API](https://recomendai-ashen.vercel.app/docs)
 
 ![Aba RecomendAI dentro de um perfil do Letterboxd, com uma grade de pôsteres dos filmes recomendados e controles de paginação](docs/images/extensao-recomendacoes.png)
 
@@ -30,43 +30,6 @@ Você pode filtrar por gêneros, duração e volume de avaliações, além de ex
 ![Painel com filtros de duração, volume de avaliações e gêneros, com Crime, Mystery e Thriller selecionados](docs/images/extensao-filtros.png)
 
 </details>
-
-## Experimentar sem conta
-
-Os arquivos [`ratings.csv`](demo/ratings.csv) e [`watched.csv`](demo/watched.csv) contêm um histórico fictício de cinco avaliações e um filme adicional assistido. Na pasta do projeto, envie a amostra para o modelo hospedado:
-
-```bash
-curl -fsS https://recomendai-ashen.vercel.app/api/v1/recommendations \
-  -F 'ratings_file=@demo/ratings.csv' \
-  -F 'watched_file=@demo/watched.csv' \
-  -F 'genres=Science Fiction' \
-  -F 'limit=5'
-```
-
-Também é possível selecionar os dois arquivos no endpoint `POST /api/v1/recommendations` na [documentação interativa](https://recomendai-ashen.vercel.app/docs).
-
-## Rodar a demonstração local
-
-Em um clone limpo, use **Python 3.12** para gerar um catálogo pequeno com pesos sintéticos. A mesma API carrega o bundle gerado e aceita a amostra sem baixar o dataset de treino ou configurar o TMDB.
-
-```bash
-python3.12 -m venv .venv
-.venv/bin/python -m pip install -e .
-.venv/bin/python -m demo.build_model
-TMDB_READ_ACCESS_TOKEN= MODEL_DIR=artifacts/demo-synthetic \
-  .venv/bin/python -m uvicorn recomendai.api:app --host 127.0.0.1 --port 8000
-```
-
-Em outro terminal, na raiz do projeto:
-
-```bash
-curl -fsS http://127.0.0.1:8000/api/v1/recommendations \
-  -F 'ratings_file=@demo/ratings.csv' \
-  -F 'watched_file=@demo/watched.csv' \
-  -F 'limit=5'
-```
-
-O primeiro resultado do catálogo sintético é *Blade Runner 2049*. A API usa as cinco avaliações e exclui *Arrival*, registrado apenas entre os assistidos. O bundle gerado pode ser reutilizado em execuções futuras. Para experimentar o ranking treinado, use a API hospedada.
 
 ## Arquitetura
 
@@ -108,7 +71,7 @@ A base fornece avaliações sem data, o que limita análises temporais. A identi
 
 A suíte Python cobre importação ZIP e CSV, identificação pelos links do Letterboxd, exclusão de assistidos, filtros, diversidade de franquias, paridade do ranking e degradação quando os metadados estão indisponíveis. A suíte da extensão cobre formulários, parser de páginas, mensagens do worker, armazenamento e retomada da coleta, além da exibição dos cards.
 
-Na última verificação, passaram **187 testes Python**, incluindo as regressões com o modelo treinado e com o MovieLens 100K, e **59 testes da extensão**. Os builds local e de produção passaram. A demonstração sintética retornou a mesma resposta com ZIP e com os CSVs separados. Um teste no Chromium abriu a extensão, coletou um perfil sintético, consultou a API local e recuperou o resultado ao recarregar o painel.
+Na última verificação, passaram **187 testes Python**, incluindo as regressões com o modelo treinado e com o MovieLens 100K, e **59 testes da extensão**. Os builds local e de produção passaram. Um teste no Chromium abriu a extensão, coletou um perfil sintético, consultou a API local e recuperou o resultado ao recarregar o painel.
 
 Para a suíte Python completa, use Python 3.12:
 

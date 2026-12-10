@@ -17,7 +17,7 @@ Faça `npx --yes vercel@68 login` se a sessão estiver expirada. O script exige 
 
 O pacote contém o código de inferência, os pesos e os metadados comprimidos. A função descomprime o modelo para `/tmp` durante a inicialização e usa esse diretório para o cache temporário do TMDB. O bundle do modelo fica na função.
 
-Verifique `/health`, `/api/v1/genres`, um envio sintético para `/api/v1/recommendations` e um detalhe em `/api/v1/movies/{slug}` no URL do novo deployment. A raiz `/` deve responder 404. Depois promova o deployment com `npx --yes vercel@68 promote <url-do-deployment> --scope mario-henrique-suhrs-projects --yes`.
+Verifique `/health`, `/api/v1/genres`, a geração de recomendações e os detalhes de um filme no URL do novo deployment. A raiz `/` deve responder 404. Depois promova o deployment com `npx --yes vercel@68 promote <url-do-deployment> --scope mario-henrique-suhrs-projects --yes`.
 
 O deploy é feito pelo pacote local. Um push no GitHub não dispara automaticamente outra publicação, porque os artefatos do modelo não estão no repositório. Não vincule um build automático apenas ao Git sem antes definir como ele obterá esses artefatos.
 

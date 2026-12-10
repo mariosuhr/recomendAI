@@ -26,7 +26,6 @@ Os relatórios e o código da integração MovieLens 100K estão na [tag histór
 
 ## Fluxos de trabalho
 
-- Para executar a API local e carregar a amostra, siga o [README](../README.md#rodar-a-demonstração-local).
 - Para instalar e usar a extensão, consulte o [guia da extensão](../extension/README.md).
 - Para preparar e validar o pacote de produção, siga o [guia de deploy](vercel.md).
 - Para rodar os experimentos ou retomar avaliações, siga o [guia de experimentos](../scripts/README.md).
