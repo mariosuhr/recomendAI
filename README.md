@@ -4,6 +4,17 @@ O RecomendAI é uma extensão para Chrome que recomenda filmes dentro do Letterb
 
 [Baixar extensão v0.5.12](https://github.com/mariosuhr/recomendAI/releases/tag/v0.5.12) · [Testar com dados de exemplo](#experimentar-sem-conta) · [Documentação da API](https://recomendai-ashen.vercel.app/docs)
 
+![Aba RecomendAI dentro de um perfil do Letterboxd, com uma grade de pôsteres dos filmes recomendados e controles de paginação](docs/images/extensao-recomendacoes.png)
+
+<details>
+<summary>Onde abrir os detalhes de um filme</summary>
+
+Passe o mouse sobre um pôster ou use Tab para acessar os botões de detalhes e da página do filme no Letterboxd.
+
+![Pôster de um filme recomendado com os botões de detalhes e de acesso ao Letterboxd visíveis](docs/images/extensao-acoes-filme.png)
+
+</details>
+
 ## Instalar e usar
 
 1. Baixe o ZIP na release e extraia os arquivos.
@@ -12,6 +23,13 @@ O RecomendAI é uma extensão para Chrome que recomenda filmes dentro do Letterb
 4. Clique em **Iniciar coleta de dados**. Ao concluir, escolha os filtros e clique em **Gerar recomendações**.
 
 Você pode filtrar por gêneros, duração e volume de avaliações, além de excluir shows e extras classificados no catálogo. A extensão guarda a coleta no navegador por perfil e só envia as notas e a lista de assistidos quando você pede recomendações. [Guia da extensão](extension/README.md) · [Dados e permissões](extension/PRIVACIDADE.md)
+
+<details>
+<summary>Ver o painel de filtros avançados</summary>
+
+![Painel com filtros de duração, volume de avaliações e gêneros, com Crime, Mystery e Thriller selecionados](docs/images/extensao-filtros.png)
+
+</details>
 
 ## Experimentar sem conta
 

@@ -20,7 +20,7 @@ Se já instalou, clique em Recarregar no cartão da extensão e atualize a pági
 ## Usar
 
 1. Abra um perfil e clique em RecomendAI, ao lado de Network. A área de conteúdo muda dentro da mesma página para as recomendações. Voltar e Avançar do navegador restauram ou reabrem a seção. O ícone na barra do Chrome continua disponível como alternativa.
-2. Na coluna direita, informe o usuário e inicie a coleta automática ou assistida. A aba de coleta é separada da aba de recomendações.
+2. Na coluna direita, informe o usuário e clique em **Iniciar coleta de dados**. As páginas avançam automaticamente em uma aba dedicada, e você pode acompanhar o progresso no painel.
 3. O progresso aparece após iniciar. Quando a coleta estiver completa, o bloco de importação fica recolhido e os filtros são liberados.
 4. Selecione os gêneros com cliques e ajuste as opções avançadas desejadas. Nenhum selecionado inclui todos; vários usam a regra de qualquer um dos selecionados.
 5. Clique em Gerar recomendações. Passe o mouse sobre um pôster ou use Tab para acessar os dois ícones. O ícone de informação abre os detalhes do filme. O ícone de link externo abre a página do filme no Letterboxd.

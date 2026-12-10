@@ -124,13 +124,14 @@ describe('novo perfil depois da conclusão', () => {
     await vi.waitFor(() => expect(document.getElementById('profile')!.textContent).toBe('fixture'));
     const input = document.getElementById('username') as HTMLInputElement;
     const button = document.getElementById('start-button') as HTMLButtonElement;
+    expect(document.querySelector('#start select')).toBeNull();
     expect(input.disabled).toBe(status === 'collecting');
     expect(button.disabled).toBe(status === 'collecting');
     if (status !== 'collecting') {
       input.value = 'outro';
       document.getElementById('start')!.dispatchEvent(new Event('submit', { cancelable: true }));
       await vi.waitFor(() => expect(document.getElementById('profile')!.textContent).toBe('outro'));
-      expect(sendMessage).toHaveBeenLastCalledWith(expect.objectContaining({ type: 'START', profile: 'outro', username: 'outro' }));
+      expect(sendMessage).toHaveBeenLastCalledWith({ type: 'START', jobId: undefined, profile: 'outro', username: 'outro' });
       expect(button.disabled).toBe(true);
     }
   });

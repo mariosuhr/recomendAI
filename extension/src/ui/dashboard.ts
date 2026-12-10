@@ -98,7 +98,6 @@ function render(data: Summary) {
   element('start-button').textContent = data?.collectedAt ? 'Atualizar dados' : 'Iniciar coleta de dados';
   element<HTMLInputElement>('username').disabled = busy || running;
   element<HTMLButtonElement>('show').hidden = !data || data.tabId === -1;
-  element<HTMLSelectElement>('navigation').disabled = busy || running;
   element<HTMLButtonElement>('pause').disabled = busy || data?.status !== 'collecting';
   element<HTMLButtonElement>('resume').disabled = busy || !data || !['paused', 'challenge'].includes(data.status);
   for (const id of ['show', 'cancel', 'report']) element<HTMLButtonElement>(id).disabled = busy || !data;
@@ -218,7 +217,7 @@ if (profileFromPage) {
 element('username').addEventListener('change', () => { void refresh(); });
 element<HTMLFormElement>('start').addEventListener('submit', (event) => {
   event.preventDefault();
-  void run('START', { username: element<HTMLInputElement>('username').value, navigation: element<HTMLSelectElement>('navigation').value });
+  void run('START', { username: element<HTMLInputElement>('username').value });
 });
 element<HTMLFormElement>('recommend').addEventListener('submit', (event) => {
   event.preventDefault();
@@ -273,7 +272,7 @@ element('report').addEventListener('click', () => {
   if (!current) return;
   const report = { version: chrome.runtime.getManifest().version, date: new Date().toISOString(),
     status: current.status, code: current.code, pages: current.pages, watched: current.watched,
-    ratings: current.ratings, expected: current.expected, navigation: current.navigation,
+    ratings: current.ratings, expected: current.expected,
     durationSeconds: Math.round((Date.now() - current.startedAt) / 1000), historyIncluded: false };
   const url = URL.createObjectURL(new Blob([JSON.stringify(report, null, 2) + '\n'], { type: 'application/json' }));
   const anchor = document.createElement('a');

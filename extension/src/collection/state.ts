@@ -2,10 +2,10 @@ import { CollectionError, type Film, type FilmPage, type Job } from './types';
 import { BASE, filmPath } from './paths';
 
 export const TTL = 60 * 60 * 1000;
-export function newJob(name: string, id: string, now: number, navigation: Job['navigation']): Job {
+export function newJob(name: string, id: string, now: number): Job {
   return { id, username: name, tabId: -1, status: 'collecting', startedAt: now,
     expiresAt: now + TTL, timeoutAt: null, path: `/${name}/films/`, pages: [], expected: null,
-    films: {}, acceptedWatched: 0, acceptedRatings: 0, code: null, challengePath: null, navigation };
+    films: {}, acceptedWatched: 0, acceptedRatings: 0, code: null, challengePath: null };
 }
 export function acceptPage(job: Job, page: FilmPage, now: number): Job {
   if (now >= job.expiresAt) throw new CollectionError('SOURCE_EXPIRED');
@@ -47,5 +47,5 @@ export function summary(job: Job | null) {
     pages: job.pages.length, watched: job.acceptedWatched, expected: job.expected,
     ratings: job.acceptedRatings,
     collectedAt: job.collectedAt ?? null, lastWatched: job.lastWatched ?? null,
-    startedAt: job.startedAt, navigation: job.navigation, api: job.api ?? null };
+    startedAt: job.startedAt, api: job.api ?? null };
 }

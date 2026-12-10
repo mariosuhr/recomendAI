@@ -4,7 +4,7 @@ import { options, recommend, result, upload } from '../src/api/recommendations';
 import { newJob } from '../src/collection/state';
 
 function ready() {
-  const job = newJob('fixture', 'id', Date.now(), 'automatic');
+  const job = newJob('fixture', 'id', Date.now());
   job.status = 'ready'; job.expected = 2; job.acceptedWatched = 2;
   job.films = {
     a: { url: 'https://letterboxd.com/film/a/', title: 'Um "filme", com vírgula\ne quebra', year: 2001, rating: 4.5 },

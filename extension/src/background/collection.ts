@@ -59,10 +59,9 @@ export async function handlePanelCollection(msg: Record<string, unknown>, active
     if (active && ['collecting', 'paused', 'challenge'].includes(active.status)) throw new CollectionError('SOURCE_BUSY');
     if (job && msg.jobId !== job.id) throw new CollectionError('NO_COLLECTION');
     if (typeof msg.username !== 'string') throw new CollectionError('INVALID_USERNAME');
-    if (msg.navigation !== 'automatic' && msg.navigation !== 'manual') throw new CollectionError('INVALID_MESSAGE');
     const name = username(msg.username);
     const previous = active;
-    job = newJob(name, crypto.randomUUID(), Date.now(), msg.navigation);
+    job = newJob(name, crypto.randomUUID(), Date.now());
     // Create a neutral tab first: no Letterboxd document can arrive before
     // the job and its dedicated tab ID have been committed.
     const tab = await chrome.tabs.create({ url: 'about:blank', active: false });
@@ -138,12 +137,7 @@ export async function handleCollector(msg: Record<string, unknown>, job: Job) {
       }
       await saveActiveJob(accepted);
       await chrome.alarms.clear(TIMEOUT);
-      if (accepted.status === 'collecting') {
-        if (accepted.navigation === 'manual') {
-          accepted.status = 'paused';
-          await saveActiveJob(accepted);
-        } else await navigate(accepted);
-      }
+      if (accepted.status === 'collecting') await navigate(accepted);
       if (accepted.status === 'ready' && accepted.expected) {
         // The diary supplies the latest viewing, including rewatches. It is
         // optional metadata and cannot invalidate a completed collection.

@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { acceptPage } from '../src/collection/state';
 import type { Job, FilmPage } from '../src/collection/types';
 
 const id = 'extension-fixture';
@@ -20,8 +21,8 @@ function send(msg: unknown, sender: unknown = panel): Promise<any> {
 const first: FilmPage = { path: '/fixture/films/', expected: 2, next: '/fixture/films/page/2/', films: [
   { url: 'https://letterboxd.com/film/a/', title: 'A', year: 2001, rating: 4.5 },
 ] };
-async function start(navigation = 'automatic') {
-  return (await send({ type: 'START', username: 'fixture', navigation })).data.id;
+async function start() {
+  return (await send({ type: 'START', username: 'fixture' })).data.id;
 }
 async function worker() {
   await import('../src/background/index');
@@ -103,28 +104,28 @@ describe('coordenação da extensão', () => {
     const jobId = await start();
     await send({ type: 'PAGE', jobId, page: { ...first, expected: 1, next: null } }, source());
     fake.tabs.create.mockResolvedValueOnce({ id: 43 });
-    const result = await send({ type: 'START', jobId, username: 'outro', navigation: 'manual' });
+    const result = await send({ type: 'START', jobId, username: 'outro' });
     expect(result.data).toMatchObject({ username: 'outro', status: 'collecting', watched: 0, ratings: 0, pages: 0 });
     expect((store[KEY] as Job).films).toEqual({});
     expect(fake.tabs.remove).toHaveBeenCalledWith(42);
     expect(fake.tabs.update).toHaveBeenLastCalledWith(43, { url: 'https://letterboxd.com/outro/films/' });
-    expect((await send({ type: 'START', jobId, username: 'terceiro', navigation: 'automatic' })).ok).toBe(false);
+    expect((await send({ type: 'START', jobId, username: 'terceiro' })).ok).toBe(false);
   });
   it('preserva a coleta pronta se o novo perfil for inválido ou a nova aba falhar', async () => {
     const jobId = await start();
     await send({ type: 'PAGE', jobId, page: { ...first, expected: 1, next: null } }, source());
     const snapshot = structuredClone(store[KEY]);
-    expect((await send({ type: 'START', jobId, username: 'https://invalid/', navigation: 'automatic' })).ok).toBe(false);
+    expect((await send({ type: 'START', jobId, username: 'https://invalid/' })).ok).toBe(false);
     expect(store[KEY]).toEqual(snapshot);
     fake.tabs.create.mockResolvedValueOnce({ id: 43 });
     fake.tabs.update.mockRejectedValueOnce(new Error('navigation failed'));
-    expect((await send({ type: 'START', jobId, username: 'outro', navigation: 'automatic' })).ok).toBe(false);
+    expect((await send({ type: 'START', jobId, username: 'outro' })).ok).toBe(false);
     expect(store[KEY]).toEqual(snapshot);
     expect(fake.tabs.remove).toHaveBeenCalledWith(43);
     expect(fake.tabs.remove).not.toHaveBeenCalledWith(42);
   });
   it('não inicia a partir de outra página ou frame e valida a aba coletora', async () => {
-    expect((await send({ type: 'START', username: 'fixture', navigation: 'automatic' }, { id, url: 'https://evil.test/' })).ok).toBe(false);
+    expect((await send({ type: 'START', username: 'fixture' }, { id, url: 'https://evil.test/' })).ok).toBe(false);
     const jobId = await start();
     expect(fake.tabs.create).toHaveBeenCalledTimes(1);
     expect((await send({ type: 'PAGE', jobId, page: first }, source('/fixture/films/', 9))).ok).toBe(false);
@@ -132,7 +133,7 @@ describe('coordenação da extensão', () => {
     expect((await send({ type: 'PAGE', jobId, page: first }, { ...source(), frameId: 1 })).ok).toBe(false);
   });
   it('aceita o painel aberto em uma aba da própria extensão', async () => {
-    const reply = await send({ type: 'START', username: 'fixture', navigation: 'manual' }, { ...panel, tab: { id: 7 } });
+    const reply = await send({ type: 'START', username: 'fixture' }, { ...panel, tab: { id: 7 } });
     expect(reply.ok).toBe(true);
     expect(reply.data.status).toBe('collecting');
   });
@@ -163,6 +164,7 @@ describe('coordenação da extensão', () => {
       expect((store[KEY] as Job).pages).toHaveLength(1);
     });
     await send({ type: 'PAGE', jobId, page: first }, source());
+    expect(fake.tabs.update).toHaveBeenLastCalledWith(42, { url: 'https://letterboxd.com/fixture/films/page/2/' });
     vi.resetModules(); await worker();
     const next = { path: '/fixture/films/page/2/', expected: 2, next: null,
       films: [{ url: 'https://letterboxd.com/film/b/', title: 'B', year: null, rating: null }] };
@@ -170,13 +172,21 @@ describe('coordenação da extensão', () => {
     expect(result.data).toMatchObject({ status: 'ready', watched: 2, ratings: 1 });
     expect(result.data.films).toBeUndefined();
   });
-  it('retoma o modo assistido navegando para a página pendente, sem reler a anterior', async () => {
-    const jobId = await start('manual');
-    await send({ type: 'PAGE', jobId, page: first }, source());
-    expect((store[KEY] as Job).status).toBe('paused');
+  it('retoma uma coleta pausada pela versão antiga e avança automaticamente', async () => {
+    const jobId = await start();
+    const pending = acceptPage(store[KEY] as Job, { ...first, expected: 3 }, Date.now());
+    store[KEY] = { ...pending, status: 'paused', navigation: 'manual' };
     const reply = await send({ type: 'RESUME', jobId });
     expect(reply.ok).toBe(true);
     expect(fake.tabs.update).toHaveBeenLastCalledWith(42, { url: 'https://letterboxd.com/fixture/films/page/2/' });
+
+    const second: FilmPage = {
+      path: '/fixture/films/page/2/', expected: 3, next: '/fixture/films/page/3/',
+      films: [{ url: 'https://letterboxd.com/film/b/', title: 'B', year: null, rating: null }],
+    };
+    const result = await send({ type: 'PAGE', jobId, page: second }, source(second.path));
+    expect(result.data).toMatchObject({ status: 'collecting', pages: 2, watched: 2 });
+    expect(fake.tabs.update).toHaveBeenLastCalledWith(42, { url: 'https://letterboxd.com/fixture/films/page/3/' });
   });
   it('retoma uma página já carregada sem navegar novamente', async () => {
     const jobId = await start();
