@@ -17,7 +17,7 @@ Passe o mouse sobre um pôster ou use Tab para acessar os botões de detalhes e 
 
 ## Instalar e usar
 
-1. Baixe o ZIP na release e extraia os arquivos.
+1. [Baixe o ZIP](https://github.com/mariosuhr/recomendAI/releases/download/v0.5.12/recomendai-extension-0.5.12.zip) e extraia os arquivos.
 2. Em `chrome://extensions`, ative **Modo do desenvolvedor** e clique em **Carregar sem compactação**. Selecione a pasta extraída que contém `manifest.json`.
 3. Abra um perfil público no Letterboxd e clique em **RecomendAI**, ao lado de **Network**. O ícone da extensão também abre o painel.
 4. Clique em **Iniciar coleta de dados**. Ao concluir, escolha os filtros e clique em **Gerar recomendações**.
