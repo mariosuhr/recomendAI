@@ -1,6 +1,6 @@
 # RecomendAI para Letterboxd
 
-O RecomendAI é uma extensão para Chrome que recomenda filmes dentro do Letterboxd. Você escolhe um perfil público, coleta o histórico e gera recomendações personalizadas. A API usa as notas para ordenar os filmes e exclui os assistidos que conseguiu identificar.
+O RecomendAI é uma extensão para Chrome que recomenda filmes dentro do Letterboxd utilizando machine learning. Você escolhe um perfil público, a extensão coleta o histórico e gera recomendações personalizadas. A API usa as notas para ordenar os filmes e exclui os assistidos que conseguiu identificar.
 
 [Baixar extensão v0.5.12](https://github.com/mariosuhr/recomendAI/releases/tag/v0.5.12) · [Testar com dados de exemplo](#experimentar-sem-conta) · [Documentação da API](https://recomendai-ashen.vercel.app/docs)
 
@@ -49,12 +49,6 @@ curl -fsS http://127.0.0.1:8000/api/v1/recommendations \
 ```
 
 O primeiro resultado do catálogo sintético é *Blade Runner 2049*. A API usa as cinco avaliações e exclui *Arrival*, registrado apenas entre os assistidos. O bundle gerado pode ser reutilizado em execuções futuras. Para experimentar o ranking treinado, use a API hospedada.
-
-### Modelo treinado em execução local
-
-Se você já tem o bundle `letterboxd-2026-mf64-64089fce-v1-mainstream-r1-v3`, aponte `MODEL_DIR` para a pasta com `model.npz` e `metadata.json`. Na inicialização, a API confere os hashes dos pesos e do catálogo. O [registro do bundle](reports/mainstream/bundle_build_v3.json) documenta os hashes esperados. Pesos e datasets ficam fora do Git. [Histórico técnico](docs/historico-tecnico.md) · [Guia de deploy](docs/vercel.md)
-
-Para enriquecer os detalhes localmente, configure `TMDB_READ_ACCESS_TOKEN` no backend e gere o índice com `python scripts/build_movie_index.py` no ambiente `.[data]`, com o Parquet original disponível.
 
 ## Arquitetura
 
